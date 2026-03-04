@@ -8,7 +8,7 @@ import { useCreateInquiry } from "@/hooks/use-inquiries";
 import { BookingModal } from "@/components/BookingModal";
 import { 
   Volume2, VolumeX, MapPin, Coffee, Droplets, Map, CheckCircle2, 
-  Thermometer, Flame, Sunrise, Users, Tent, Info
+  Thermometer, Flame, Sunrise, Users, Tent, Info, Calendar, UserPlus, MessageSquare
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -23,6 +23,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Card, CardContent } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 
 // Import local assets
 import heroImg from "@assets/IMG-20260303-WA0031_1772635736461.jpg";
@@ -473,132 +474,200 @@ export default function Home() {
             { 
               img: gardenImg, 
               title: "Tea & Coffee Estates",
-              desc: "Walk through aromatic plantations of Robusta coffee and Coorg pepper. Learn about the 'bean to cup' process in Kutta's historic estates."
+              desc: "Walk through aromatic plantations of Robusta coffee and Coorg pepper. Learn about the 'bean to cup' process in Kutta's historic estates.",
+              longDesc: "The estates around Kutta are famous for their high-quality coffee and spice production. Guided walks offer a deep dive into the cultivation of coffee, from the white blossoms of February to the red cherries of winter. You'll also see pepper vines climbing tall shade trees, vanilla, and cocoa."
             },
             { 
-              img: waterfallImg, 
+              img: "https://images.unsplash.com/photo-1590050752117-23a9d7fc0b5d?w=800&h=1000&fit=crop", 
               title: "Iruppu Waterfalls",
-              desc: "A magnificent 170ft cascade in the Brahmagiri range. Legend says the Lakshmana Tirtha river was created by an arrow from Lord Rama's brother."
+              desc: "A magnificent 170ft cascade in the Brahmagiri range. Legend says the river was created by an arrow from Lord Rama's brother.",
+              longDesc: "Located in the Brahmagiri Range of Kodagu district, Iruppu Falls is a fresh water cascade. It is also known as the Lakshmana Tirtha Falls, derived from the name of the tributary of Cauvery which starts from these falls. A forest trail leads from the entrance to the falls, offering a misty, refreshing experience."
             },
             { 
-              img: exteriorImg, 
+              img: "https://images.unsplash.com/photo-1581012733671-91c07b608fe5?w=800&h=1000&fit=crop", 
               title: "Nagarhole Safari",
-              desc: "Home to the highest density of tigers in India. Spot elephants, leopards, and over 270 species of birds in this pristine Nilgiri Biosphere reserve."
+              desc: "Home to the highest density of tigers in India. Spot elephants, leopards, and over 270 species of birds in this pristine reserve.",
+              longDesc: "Nagarhole National Park, also known as Rajiv Gandhi National Park, is a wildlife haven. It is part of the Nilgiri Biosphere Reserve and is famous for its rich population of tigers, leopards, and Asiatic elephants. The safari takes you through dense teak forests and open swamps, providing a glimpse into the heart of the wild."
             },
             { 
               img: gardenImg, 
               title: "Brahmagiri Trekking",
-              desc: "A scenic trail through shola forests and grasslands. Reach the 1608m peak for breathtaking views of the Western Ghats."
+              desc: "A scenic trail through shola forests and grasslands. Reach the 1608m peak for breathtaking views of the Western Ghats.",
+              longDesc: "The Brahmagiri trek is one of the most popular treks in Karnataka. The trail passes through the Brahmagiri Wildlife Sanctuary, crossing thick forests and vast grasslands. At the summit, you are rewarded with a panoramic view of the misty mountains and the valley below."
             }
           ].map((exp, idx) => (
             <FadeIn key={idx} delay={idx * 0.1}>
-              <div className="group relative rounded-2xl overflow-hidden aspect-[3/4] cursor-pointer shadow-xl">
-                <img src={exp.img} alt={exp.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80" />
-                <div className="absolute bottom-0 left-0 p-6 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                  <h4 className="font-display text-xl text-white mb-2">{exp.title}</h4>
-                  <p className="text-white/70 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 line-clamp-3 mb-4">
-                    {exp.desc}
-                  </p>
-                  <div className="h-0.5 w-0 bg-accent group-hover:w-12 transition-all duration-500" />
-                </div>
-              </div>
+              <Dialog>
+                <DialogTrigger asChild>
+                  <div className="group relative rounded-2xl overflow-hidden aspect-[3/4] cursor-pointer shadow-xl border border-white/5">
+                    <img src={exp.img} alt={exp.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80" />
+                    <div className="absolute bottom-0 left-0 p-6 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                      <h4 className="font-display text-xl text-white mb-2">{exp.title}</h4>
+                      <p className="text-white/70 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 line-clamp-3 mb-4">
+                        {exp.desc}
+                      </p>
+                      <div className="flex items-center gap-2 text-accent text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span>Discover More</span>
+                        <Sunrise className="w-3 h-3" />
+                      </div>
+                    </div>
+                  </div>
+                </DialogTrigger>
+                <DialogContent className="bg-background/95 backdrop-blur-xl border-white/10 text-white max-w-2xl rounded-3xl">
+                  <div className="space-y-6 py-4">
+                    <div className="aspect-video rounded-2xl overflow-hidden">
+                      <img src={exp.img} alt={exp.title} className="w-full h-full object-cover" />
+                    </div>
+                    <div>
+                      <h2 className="font-display text-3xl mb-4">{exp.title}</h2>
+                      <p className="text-white/80 leading-relaxed text-lg italic mb-6">"{exp.desc}"</p>
+                      <p className="text-muted-foreground leading-relaxed">{exp.longDesc}</p>
+                    </div>
+                    <Button onClick={openModal} className="w-full bg-accent hover:bg-accent/90 text-white py-6 rounded-xl">
+                      Plan Your Visit During Stay
+                    </Button>
+                  </div>
+                </DialogContent>
+              </Dialog>
             </FadeIn>
           ))}
         </div>
       </section>
 
-      {/* Availability Form */}
-      <section className="py-24 px-6 bg-secondary/30 relative">
-        <div className="max-w-3xl mx-auto">
-          <FadeIn>
-            <Card className="bg-background/50 border-white/10 backdrop-blur-md shadow-2xl p-8 md:p-12 rounded-3xl">
-              <div className="text-center mb-10">
-                <h2 className="font-display text-3xl md:text-4xl text-white mb-4">Request Availability</h2>
-                <p className="text-muted-foreground">Submit your details and we'll get back to you to confirm your booking.</p>
+      {/* Inquiry Form Section */}
+      <section className="py-32 px-6 relative overflow-hidden bg-[#0a1a14]">
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-accent/10 rounded-full blur-[120px] -mr-64 -mt-64" />
+        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[120px] -ml-64 -mb-64" />
+        
+        <div className="max-w-6xl mx-auto relative z-10">
+          <div className="grid lg:grid-cols-5 gap-12 items-start">
+            <div className="lg:col-span-2 space-y-10">
+              <FadeIn>
+                <h2 className="font-display text-5xl md:text-6xl text-white mb-6 leading-tight">Start Your Journey</h2>
+                <p className="text-xl text-white/60 font-light leading-relaxed">
+                  We invite you to experience the raw beauty of Kutta. Reach out to us for a personalized stay that blends adventure with serenity.
+                </p>
+              </FadeIn>
+              
+              <div className="space-y-8 pt-4">
+                {[
+                  { icon: <MapPin />, title: "The Location", detail: "Manchalli Village, South Kodagu, Kutta – 571250" },
+                  { icon: <Coffee />, title: "The Experience", detail: "Surrounded by Coffee & Pepper Plantations" },
+                  { icon: <Droplets />, title: "Natural Stream", detail: "Private access to the river directly from our property" }
+                ].map((item, i) => (
+                  <FadeIn key={i} delay={0.1 * i} className="flex gap-6 items-start group">
+                    <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-all duration-500 shrink-0">
+                      {item.icon}
+                    </div>
+                    <div>
+                      <h4 className="text-white font-display text-xl mb-1">{item.title}</h4>
+                      <p className="text-white/50 text-sm leading-relaxed">{item.detail}</p>
+                    </div>
+                  </FadeIn>
+                ))}
               </div>
-
-              <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <FormField
-                      control={form.control}
-                      name="name"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-white/80">Full Name</FormLabel>
-                          <FormControl>
-                            <Input placeholder="John Doe" className="bg-white/5 border-white/10 text-white rounded-xl h-12" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="dates"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-white/80">Preferred Dates</FormLabel>
-                          <FormControl>
-                            <Input placeholder="e.g. 12 Oct - 15 Oct" className="bg-white/5 border-white/10 text-white rounded-xl h-12" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
-
-                  <FormField
-                    control={form.control}
-                    name="guests"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-white/80">Number of Guests</FormLabel>
-                        <FormControl>
-                          <Input 
-                            type="number" 
-                            min={1} 
-                            max={18}
-                            className="bg-white/5 border-white/10 text-white rounded-xl h-12" 
-                            {...field} 
-                            onChange={(e) => field.onChange(parseInt(e.target.value, 10))}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="message"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-white/80">Special Requests / Message</FormLabel>
-                        <FormControl>
-                          <Textarea 
-                            placeholder="Any dietary requirements or specific room requests?" 
-                            className="bg-white/5 border-white/10 text-white rounded-xl min-h-[120px] resize-none" 
-                            {...field} 
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <Button 
-                    type="submit" 
-                    disabled={createInquiry.isPending}
-                    className="w-full h-14 text-lg rounded-xl bg-accent hover:bg-accent/90 text-white shadow-lg shadow-accent/20 transition-all mt-4"
-                  >
-                    {createInquiry.isPending ? "Sending Request..." : "Submit Inquiry"}
-                  </Button>
-                </form>
-              </Form>
-            </Card>
-          </FadeIn>
+            </div>
+            
+            <div className="lg:col-span-3">
+              <FadeIn delay={0.2}>
+                <div className="bg-white/[0.03] backdrop-blur-2xl border border-white/10 p-8 md:p-12 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
+                  <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
+                  
+                  <Form {...form}>
+                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+                      <FormField
+                        control={form.control}
+                        name="name"
+                        render={({ field }) => (
+                          <FormItem className="space-y-3">
+                            <FormLabel className="text-white/70 text-sm uppercase tracking-widest font-medium flex items-center gap-2">
+                              <UserPlus className="w-4 h-4 text-accent" /> Your Name
+                            </FormLabel>
+                            <FormControl>
+                              <Input placeholder="Enter your full name" className="bg-white/5 border-white/10 focus:border-accent/50 transition-all rounded-2xl h-14 text-white text-lg px-6" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      
+                      <div className="grid md:grid-cols-2 gap-8">
+                        <FormField
+                          control={form.control}
+                          name="dates"
+                          render={({ field }) => (
+                            <FormItem className="space-y-3">
+                              <FormLabel className="text-white/70 text-sm uppercase tracking-widest font-medium flex items-center gap-2">
+                                <Calendar className="w-4 h-4 text-accent" /> Preferred Dates
+                              </FormLabel>
+                              <FormControl>
+                                <Input placeholder="MM/DD - MM/DD" className="bg-white/5 border-white/10 focus:border-accent/50 transition-all rounded-2xl h-14 text-white text-lg px-6" {...field} />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                        <FormField
+                          control={form.control}
+                          name="guests"
+                          render={({ field }) => (
+                            <FormItem className="space-y-3">
+                              <FormLabel className="text-white/70 text-sm uppercase tracking-widest font-medium flex items-center gap-2">
+                                <Users className="w-4 h-4 text-accent" /> Total Guests
+                              </FormLabel>
+                              <FormControl>
+                                <Input 
+                                  type="number" 
+                                  className="bg-white/5 border-white/10 focus:border-accent/50 transition-all rounded-2xl h-14 text-white text-lg px-6" 
+                                  {...field} 
+                                  onChange={e => field.onChange(parseInt(e.target.value))}
+                                />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                      </div>
+                      
+                      <FormField
+                        control={form.control}
+                        name="message"
+                        render={({ field }) => (
+                          <FormItem className="space-y-3">
+                            <FormLabel className="text-white/70 text-sm uppercase tracking-widest font-medium flex items-center gap-2">
+                              <MessageSquare className="w-4 h-4 text-accent" /> Message
+                            </FormLabel>
+                            <FormControl>
+                              <Textarea 
+                                placeholder="Share your preferences or any questions..." 
+                                className="bg-white/5 border-white/10 focus:border-accent/50 transition-all rounded-2xl min-h-[150px] text-white text-lg p-6 resize-none" 
+                                {...field} 
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      
+                      <Button 
+                        type="submit" 
+                        className="w-full bg-accent hover:bg-accent/90 text-white h-16 rounded-2xl text-xl font-display shadow-2xl shadow-accent/20 transition-all group"
+                        disabled={createInquiry.isPending}
+                      >
+                        {createInquiry.isPending ? "Connecting..." : (
+                          <span className="flex items-center gap-3">
+                            Submit Your Enquiry
+                            <Sunrise className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                          </span>
+                        )}
+                      </Button>
+                    </form>
+                  </Form>
+                </div>
+              </FadeIn>
+            </div>
+          </div>
         </div>
       </section>
 
