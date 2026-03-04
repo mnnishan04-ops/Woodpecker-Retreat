@@ -24,6 +24,16 @@ import {
 } from "@/components/ui/form";
 import { Card, CardContent } from "@/components/ui/card";
 
+// Import local assets
+import heroImg from "@assets/IMG-20260303-WA0031_1772635736461.jpg";
+import familyRoomImg from "@assets/IMG-20260303-WA0032_1772635736368.jpg";
+import plantationRoomImg from "@assets/IMG-20260303-WA0024_1772635736655.jpg";
+import groupRoomImg from "@assets/IMG-20260303-WA0030_1772635736581.jpg";
+import campfireImg from "@assets/IMG-20260303-WA0027_1772635736506.jpg";
+import waterfallImg from "@assets/IMG-20260303-WA0033_1772635736411.jpg";
+import exteriorImg from "@assets/IMG-20260303-WA0026_1772635736615.jpg";
+import gardenImg from "@assets/IMG-20260303-WA0023_1772635736727.jpg";
+
 // Reusable animated container
 const FadeIn = ({ children, delay = 0, className = "" }: { children: React.ReactNode, delay?: number, className?: string }) => (
   <motion.div
@@ -129,9 +139,8 @@ export default function Home() {
           className="absolute inset-0 z-0"
           style={{ y: heroY, opacity: heroOpacity }}
         >
-          {/* landing page hero scenic mountain landscape */}
           <img 
-            src="https://pixabay.com/get/g8e3dfa298bc922f820b3bfb472920e61631dad8533f31cb374deaeeac7383c2e452f130602a0b389597e54b7794e0436a6cf393f71c4c9dd101ca224b4edd1e6_1280.jpg" 
+            src={heroImg} 
             alt="Riverside Stream at Kutta" 
             className="w-full h-full object-cover"
           />
@@ -250,8 +259,7 @@ export default function Home() {
           <div className="flex flex-col lg:flex-row gap-12 items-center">
             <FadeIn className="w-full lg:w-1/2">
               <div className="aspect-[4/3] rounded-3xl overflow-hidden relative shadow-2xl shadow-black/40 group">
-                {/* family room riverside view */}
-                <img src="https://images.unsplash.com/photo-1501183638710-841dd1904471?w=800&h=600&fit=crop" alt="Riverside Family Room" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <img src={familyRoomImg} alt="Riverside Family Room" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 <div className="absolute inset-0 border border-white/10 rounded-3xl" />
               </div>
             </FadeIn>
@@ -277,8 +285,7 @@ export default function Home() {
           <div className="flex flex-col lg:flex-row-reverse gap-12 items-center">
             <FadeIn className="w-full lg:w-1/2">
               <div className="aspect-[4/3] rounded-3xl overflow-hidden relative shadow-2xl shadow-black/40 group">
-                {/* cozy couple room forest view */}
-                <img src="https://images.unsplash.com/photo-1499696010180-025ef6e1a8f9?w=800&h=600&fit=crop" alt="Plantation View Room" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <img src={plantationRoomImg} alt="Plantation View Room" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 <div className="absolute inset-0 border border-white/10 rounded-3xl" />
               </div>
             </FadeIn>
@@ -304,8 +311,7 @@ export default function Home() {
           <div className="flex flex-col lg:flex-row gap-12 items-center">
             <FadeIn className="w-full lg:w-1/2">
               <div className="aspect-[4/3] rounded-3xl overflow-hidden relative shadow-2xl shadow-black/40 group">
-                {/* large group room beds */}
-                <img src="https://pixabay.com/get/g00185bbfa8f65788b6c60cac562da2d6f8cdcd07bc7d2275a5802dddff77239d65029b31e4520710797b36abd985de72dadc707af180be1baac433c9062015b3_1280.jpg" alt="Group Retreat Room" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <img src={groupRoomImg} alt="Group Retreat Room" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 <div className="absolute inset-0 border border-white/10 rounded-3xl" />
               </div>
             </FadeIn>
@@ -436,8 +442,7 @@ export default function Home() {
       {/* Campfire Section */}
       <section className="relative py-32 overflow-hidden flex items-center justify-center">
         <div className="absolute inset-0 z-0">
-          {/* campfire night dark orange glow */}
-          <img src="https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?w=1920&h=1080&fit=crop" alt="Campfire Evenings" className="w-full h-full object-cover" />
+          <img src={campfireImg} alt="Campfire Evenings" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/70" />
         </div>
         
@@ -465,10 +470,10 @@ export default function Home() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
-            { img: "https://images.unsplash.com/photo-1523992225324-4f01ee344eb7?w=600&h=800&fit=crop", title: "Tea & Coffee Estates" },
-            { img: "https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=600&h=800&fit=crop", title: "Iruppu Waterfalls" },
-            { img: "https://images.unsplash.com/photo-1549313861-336fc5c8c6ff?w=600&h=800&fit=crop", title: "Nagarhole Tiger Reserve" },
-            { img: "https://images.unsplash.com/photo-1551632811-561732d1e306?w=600&h=800&fit=crop", title: "Brahmagiri Trekking" }
+            { img: gardenImg, title: "Tea & Coffee Estates" },
+            { img: waterfallImg, title: "Iruppu Waterfalls" },
+            { img: exteriorImg, title: "Nagarhole Tiger Reserve" },
+            { img: gardenImg, title: "Brahmagiri Trekking" }
           ].map((exp, idx) => (
             <FadeIn key={idx} delay={idx * 0.1}>
               <div className="group relative rounded-2xl overflow-hidden aspect-[3/4] cursor-pointer">

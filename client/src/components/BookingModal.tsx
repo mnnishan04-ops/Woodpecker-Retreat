@@ -2,17 +2,18 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Phone, Mail, Instagram } from "lucide-react";
 import { motion } from "framer-motion";
 
+// Import local assets for Instagram preview
+import ig1 from "@assets/IMG-20260303-WA0035_1772635736295.jpg";
+import ig2 from "@assets/IMG-20260303-WA0034_1772635736329.jpg";
+import ig3 from "@assets/IMG-20260303-WA0022_1772635736690.jpg";
+
 interface BookingModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
 export function BookingModal({ isOpen, onClose }: BookingModalProps) {
-  const mockIgPosts = [
-    "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=400&h=400&fit=crop",
-    "https://images.unsplash.com/photo-1505832018823-50331d70d237?w=400&h=400&fit=crop",
-    "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=400&h=400&fit=crop"
-  ];
+  const mockIgPosts = [ig1, ig2, ig3];
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
