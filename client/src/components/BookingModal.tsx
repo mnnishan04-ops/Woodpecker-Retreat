@@ -32,30 +32,36 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
 
           <div className="grid gap-6 md:grid-cols-2 mb-10">
             <a 
-              href="tel:8618212993" 
-              className="group flex flex-col items-center justify-center p-6 rounded-2xl glass-panel hover:bg-white/10 transition-all duration-300"
+              href="https://wa.me/918618212993" 
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col items-center justify-center p-6 rounded-2xl glass-panel hover:bg-white/10 transition-all duration-300 border border-white/5"
             >
               <Phone className="w-8 h-8 text-accent mb-4 group-hover:scale-110 transition-transform" />
               <span className="text-lg font-medium text-white">Thanav</span>
-              <span className="text-muted-foreground mt-1">+91 86182 12993</span>
+              <span className="text-muted-foreground mt-1 text-sm">WhatsApp / Call</span>
+              <span className="text-accent text-xs mt-2 opacity-0 group-hover:opacity-100 transition-opacity">Click to Chat</span>
             </a>
             
             <a 
-              href="tel:9902230943" 
-              className="group flex flex-col items-center justify-center p-6 rounded-2xl glass-panel hover:bg-white/10 transition-all duration-300"
+              href="https://wa.me/919902230943" 
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col items-center justify-center p-6 rounded-2xl glass-panel hover:bg-white/10 transition-all duration-300 border border-white/5"
             >
               <Phone className="w-8 h-8 text-accent mb-4 group-hover:scale-110 transition-transform" />
               <span className="text-lg font-medium text-white">Sharmin</span>
-              <span className="text-muted-foreground mt-1">+91 99022 30943</span>
+              <span className="text-muted-foreground mt-1 text-sm">WhatsApp / Call</span>
+              <span className="text-accent text-xs mt-2 opacity-0 group-hover:opacity-100 transition-opacity">Click to Chat</span>
             </a>
             
             <a 
               href="mailto:stay@thewoodpecker.gmail.com" 
-              className="group md:col-span-2 flex flex-col items-center justify-center p-6 rounded-2xl glass-panel hover:bg-white/10 transition-all duration-300"
+              className="group md:col-span-2 flex flex-col items-center justify-center p-6 rounded-2xl glass-panel hover:bg-white/10 transition-all duration-300 border border-white/5"
             >
               <Mail className="w-8 h-8 text-accent mb-4 group-hover:scale-110 transition-transform" />
               <span className="text-lg font-medium text-white">Email Us</span>
-              <span className="text-muted-foreground mt-1 text-center break-all">stay@thewoodpecker.gmail.com</span>
+              <span className="text-muted-foreground mt-1 text-center break-all text-sm">stay@thewoodpecker.gmail.com</span>
             </a>
           </div>
 

@@ -470,17 +470,36 @@ export default function Home() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
-            { img: gardenImg, title: "Tea & Coffee Estates" },
-            { img: waterfallImg, title: "Iruppu Waterfalls" },
-            { img: exteriorImg, title: "Nagarhole Tiger Reserve" },
-            { img: gardenImg, title: "Brahmagiri Trekking" }
+            { 
+              img: gardenImg, 
+              title: "Tea & Coffee Estates",
+              desc: "Walk through aromatic plantations of Robusta coffee and Coorg pepper. Learn about the 'bean to cup' process in Kutta's historic estates."
+            },
+            { 
+              img: waterfallImg, 
+              title: "Iruppu Waterfalls",
+              desc: "A magnificent 170ft cascade in the Brahmagiri range. Legend says the Lakshmana Tirtha river was created by an arrow from Lord Rama's brother."
+            },
+            { 
+              img: exteriorImg, 
+              title: "Nagarhole Safari",
+              desc: "Home to the highest density of tigers in India. Spot elephants, leopards, and over 270 species of birds in this pristine Nilgiri Biosphere reserve."
+            },
+            { 
+              img: gardenImg, 
+              title: "Brahmagiri Trekking",
+              desc: "A scenic trail through shola forests and grasslands. Reach the 1608m peak for breathtaking views of the Western Ghats."
+            }
           ].map((exp, idx) => (
             <FadeIn key={idx} delay={idx * 0.1}>
-              <div className="group relative rounded-2xl overflow-hidden aspect-[3/4] cursor-pointer">
+              <div className="group relative rounded-2xl overflow-hidden aspect-[3/4] cursor-pointer shadow-xl">
                 <img src={exp.img} alt={exp.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-80" />
-                <div className="absolute bottom-0 left-0 p-6 w-full">
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80" />
+                <div className="absolute bottom-0 left-0 p-6 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
                   <h4 className="font-display text-xl text-white mb-2">{exp.title}</h4>
+                  <p className="text-white/70 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 line-clamp-3 mb-4">
+                    {exp.desc}
+                  </p>
                   <div className="h-0.5 w-0 bg-accent group-hover:w-12 transition-all duration-500" />
                 </div>
               </div>
