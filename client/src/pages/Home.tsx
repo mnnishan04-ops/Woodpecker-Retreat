@@ -125,7 +125,7 @@ export default function Home() {
               <span className="tracking-wide">Enable Forest Ambience</span>
             </button>
             <Button 
-              onClick={openModal}
+              onClick={() => setIsModalOpen(true)}
               className="bg-accent hover:bg-accent/80 text-white rounded-full px-6 py-5 shadow-lg hover:shadow-accent/20 transition-all"
             >
               Reserve
@@ -186,7 +186,7 @@ export default function Home() {
             transition={{ duration: 1, delay: 1 }}
             className="flex flex-col sm:flex-row gap-6 justify-center items-center"
           >
-            <button onClick={openModal} className="px-8 py-4 rounded-full glass-button text-lg w-full sm:w-auto">
+            <button onClick={() => setIsModalOpen(true)} className="px-8 py-4 rounded-full glass-button text-lg w-full sm:w-auto">
               Reserve Your Stay
             </button>
             <button 
@@ -274,11 +274,12 @@ export default function Home() {
                 <li className="flex items-center gap-3"><CheckCircle2 className="w-5 h-5 text-accent" /> Family-sized bedding</li>
                 <li className="flex items-center gap-3"><CheckCircle2 className="w-5 h-5 text-accent" /> Plantation breeze</li>
               </ul>
-              <div className="pt-4">
-                <Button onClick={openModal} className="bg-transparent border border-accent text-accent hover:bg-accent hover:text-white px-8 py-6 text-lg rounded-full transition-all">
-                  Reserve Riverside Room
-                </Button>
-              </div>
+            <Button 
+              onClick={() => setIsModalOpen(true)}
+              className="bg-accent hover:bg-accent/80 text-white rounded-full px-8 py-6 text-lg shadow-lg hover:shadow-accent/20 transition-all"
+            >
+              Reserve Riverside Room
+            </Button>
             </FadeIn>
           </div>
 
@@ -300,11 +301,12 @@ export default function Home() {
                 <li className="flex items-center gap-3"><CheckCircle2 className="w-5 h-5 text-accent" /> Ideal for couples</li>
                 <li className="flex items-center gap-3"><CheckCircle2 className="w-5 h-5 text-accent" /> Quiet & serene</li>
               </ul>
-              <div className="pt-4">
-                <Button onClick={openModal} className="bg-transparent border border-accent text-accent hover:bg-accent hover:text-white px-8 py-6 text-lg rounded-full transition-all">
-                  Reserve Plantation Room
-                </Button>
-              </div>
+            <Button 
+              onClick={() => setIsModalOpen(true)}
+              className="bg-accent hover:bg-accent/80 text-white rounded-full px-8 py-6 text-lg shadow-lg hover:shadow-accent/20 transition-all"
+            >
+              Reserve Plantation Room
+            </Button>
             </FadeIn>
           </div>
 
@@ -326,11 +328,12 @@ export default function Home() {
                 <li className="flex items-center gap-3"><CheckCircle2 className="w-5 h-5 text-accent" /> Well-ventilated</li>
                 <li className="flex items-center gap-3"><CheckCircle2 className="w-5 h-5 text-accent" /> Large floor space</li>
               </ul>
-              <div className="pt-4">
-                <Button onClick={openModal} className="bg-transparent border border-accent text-accent hover:bg-accent hover:text-white px-8 py-6 text-lg rounded-full transition-all">
-                  Reserve Group Room
-                </Button>
-              </div>
+            <Button 
+              onClick={() => setIsModalOpen(true)}
+              className="bg-accent hover:bg-accent/80 text-white rounded-full px-8 py-6 text-lg shadow-lg hover:shadow-accent/20 transition-all"
+            >
+              Reserve Group Room
+            </Button>
             </FadeIn>
           </div>
         </div>
@@ -403,7 +406,7 @@ export default function Home() {
             </div>
             
             <div className="mt-12">
-              <Button onClick={openModal} className="bg-accent hover:bg-accent/80 text-white px-10 py-6 text-lg rounded-full">
+              <Button onClick={() => setIsModalOpen(true)} className="bg-accent hover:bg-accent/80 text-white px-10 py-6 text-lg rounded-full">
                 Check Availability
               </Button>
             </div>
@@ -524,7 +527,7 @@ export default function Home() {
                       <p className="text-white/80 leading-relaxed text-lg italic mb-6">"{exp.desc}"</p>
                       <p className="text-muted-foreground leading-relaxed">{exp.longDesc}</p>
                     </div>
-                    <Button onClick={openModal} className="w-full bg-accent hover:bg-accent/90 text-white py-6 rounded-xl">
+                    <Button onClick={() => setIsModalOpen(true)} className="w-full bg-accent hover:bg-accent/90 text-white py-6 rounded-xl">
                       Plan Your Visit During Stay
                     </Button>
                   </div>
@@ -680,7 +683,7 @@ export default function Home() {
             <span className="hidden md:inline text-white/20">|</span>
             <a href="tel:8618212993" className="hover:text-white transition-colors">+91 86182 12993</a>
             <span className="hidden md:inline text-white/20">|</span>
-            <a href="mailto:stay@thewoodpecker.gmail.com" className="hover:text-white transition-colors">stay@thewoodpecker.gmail.com</a>
+            <a href="mailto:thewoodpeckerstay@gmail.com" className="hover:text-white transition-colors">thewoodpeckerstay@gmail.com</a>
           </div>
           
           <div className="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent mb-8" />

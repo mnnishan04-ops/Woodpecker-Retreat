@@ -25,6 +25,11 @@ export const reviews = pgTable("reviews", {
 export const insertInquirySchema = createInsertSchema(inquiries).omit({ 
   id: true, 
   createdAt: true 
+}).extend({
+  phone: z.string().min(10, "Phone number must be at least 10 digits"),
+  checkIn: z.string().min(1, "Check-in date is required"),
+  checkOut: z.string().min(1, "Check-out date is required"),
+  guests: z.number().min(1, "At least 1 guest is required"),
 });
 
 export const insertReviewSchema = createInsertSchema(reviews).omit({

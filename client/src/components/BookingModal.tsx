@@ -1,11 +1,21 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { Phone, Mail, Instagram } from "lucide-react";
-import { motion } from "framer-motion";
-
-// Import local assets for Instagram preview
-import ig1 from "@assets/IMG-20260303-WA0035_1772635736295.jpg";
-import ig2 from "@assets/IMG-20260303-WA0034_1772635736329.jpg";
-import ig3 from "@assets/IMG-20260303-WA0022_1772635736690.jpg";
+import { Phone, Mail, Instagram, User, Calendar, Users, MessageSquare } from "lucide-react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { insertInquirySchema, type InsertInquiry } from "@shared/schema";
+import { useCreateInquiry } from "@/hooks/use-inquiries";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { useToast } from "@/hooks/use-toast";
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -13,94 +23,186 @@ interface BookingModalProps {
 }
 
 export function BookingModal({ isOpen, onClose }: BookingModalProps) {
-  const mockIgPosts = [ig1, ig2, ig3];
+  const { toast } = useToast();
+  const createInquiry = useCreateInquiry();
+
+  const form = useForm<InsertInquiry>({
+    resolver: zodResolver(insertInquirySchema),
+    defaultValues: {
+      name: "",
+      phone: "",
+      checkIn: "",
+      checkOut: "",
+      guests: 2,
+      message: "",
+    },
+  });
+
+  function onSubmit(values: InsertInquiry) {
+    createInquiry.mutate(values, {
+      onSuccess: () => {
+        toast({
+          title: "Booking Request Sent",
+          description: "We will contact you shortly to confirm your stay.",
+        });
+        form.reset();
+        onClose();
+        
+        const message = `New Booking Request from ${values.name}%0A` +
+          `Phone: ${values.phone}%0A` +
+          `Dates: ${values.checkIn} to ${values.checkOut}%0A` +
+          `Guests: ${values.guests}%0A` +
+          `Message: ${values.message}`;
+        window.open(`https://wa.me/918618212993?text=${message}`, '_blank');
+      },
+    });
+  }
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-2xl bg-background/60 backdrop-blur-2xl border-white/10 text-foreground shadow-2xl shadow-black p-0 overflow-hidden sm:rounded-3xl">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-accent/10 pointer-events-none" />
+      <DialogContent className="max-w-xl bg-[#0a1a14]/95 backdrop-blur-2xl border-white/10 text-white shadow-2xl p-0 overflow-hidden sm:rounded-[2rem]">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/5 pointer-events-none" />
         
-        <div className="relative z-10 p-8 md:p-10">
-          <DialogHeader className="mb-8">
-            <DialogTitle className="font-display text-3xl md:text-4xl text-white font-medium mb-2 text-center">
-              Reserve Your Stay
+        <div className="relative z-10 p-6 md:p-10 max-h-[90vh] overflow-y-auto no-scrollbar">
+          <DialogHeader className="mb-8 text-center">
+            <DialogTitle className="font-display text-3xl md:text-4xl text-white font-medium mb-2">
+              Reserve Your Escape
             </DialogTitle>
-            <DialogDescription className="text-center text-muted-foreground text-base">
-              Connect with us directly to craft your perfect forest escape.
+            <DialogDescription className="text-white/60 text-base">
+              Fill in your details and we'll handle the rest.
             </DialogDescription>
           </DialogHeader>
 
-          <div className="grid gap-6 md:grid-cols-2 mb-10">
-            <a 
-              href="https://wa.me/918618212993" 
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col items-center justify-center p-6 rounded-2xl glass-panel hover:bg-white/10 transition-all duration-300 border border-white/5"
-            >
-              <Phone className="w-8 h-8 text-accent mb-4 group-hover:scale-110 transition-transform" />
-              <span className="text-lg font-medium text-white">Thanav</span>
-              <span className="text-muted-foreground mt-1 text-sm">WhatsApp / Call</span>
-              <span className="text-accent text-xs mt-2 opacity-0 group-hover:opacity-100 transition-opacity">Click to Chat</span>
-            </a>
-            
-            <a 
-              href="https://wa.me/919902230943" 
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col items-center justify-center p-6 rounded-2xl glass-panel hover:bg-white/10 transition-all duration-300 border border-white/5"
-            >
-              <Phone className="w-8 h-8 text-accent mb-4 group-hover:scale-110 transition-transform" />
-              <span className="text-lg font-medium text-white">Sharmin</span>
-              <span className="text-muted-foreground mt-1 text-sm">WhatsApp / Call</span>
-              <span className="text-accent text-xs mt-2 opacity-0 group-hover:opacity-100 transition-opacity">Click to Chat</span>
-            </a>
-            
-            <a 
-              href="mailto:stay@thewoodpecker.gmail.com" 
-              className="group md:col-span-2 flex flex-col items-center justify-center p-6 rounded-2xl glass-panel hover:bg-white/10 transition-all duration-300 border border-white/5"
-            >
-              <Mail className="w-8 h-8 text-accent mb-4 group-hover:scale-110 transition-transform" />
-              <span className="text-lg font-medium text-white">Email Us</span>
-              <span className="text-muted-foreground mt-1 text-center break-all text-sm">stay@thewoodpecker.gmail.com</span>
-            </a>
-          </div>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+              <FormField
+                control={form.control}
+                name="name"
+                render={({ field }) => (
+                  <FormItem className="space-y-1.5">
+                    <FormLabel className="text-white/70 text-xs uppercase tracking-widest font-medium flex items-center gap-2">
+                      <User className="w-3.5 h-3.5 text-accent" /> Full Name
+                    </FormLabel>
+                    <FormControl>
+                      <Input placeholder="Enter your name" className="bg-white/5 border-white/10 focus:border-accent/50 rounded-xl h-12 text-white px-4" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
-          <div className="space-y-6">
-            <div className="flex items-center justify-between">
-              <h4 className="font-display text-xl text-white">Latest from the Forest</h4>
-              <a 
-                href="https://www.instagram.com/the_woodpecker_stay_" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm text-accent hover:text-white transition-colors"
+              <FormField
+                control={form.control}
+                name="phone"
+                render={({ field }) => (
+                  <FormItem className="space-y-1.5">
+                    <FormLabel className="text-white/70 text-xs uppercase tracking-widest font-medium flex items-center gap-2">
+                      <Phone className="w-3.5 h-3.5 text-accent" /> Phone Number
+                    </FormLabel>
+                    <FormControl>
+                      <Input placeholder="Enter your mobile number" className="bg-white/5 border-white/10 focus:border-accent/50 rounded-xl h-12 text-white px-4" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <div className="grid grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="checkIn"
+                  render={({ field }) => (
+                    <FormItem className="space-y-1.5">
+                      <FormLabel className="text-white/70 text-xs uppercase tracking-widest font-medium flex items-center gap-2">
+                        <Calendar className="w-3.5 h-3.5 text-accent" /> Check-in
+                      </FormLabel>
+                      <FormControl>
+                        <Input type="date" className="bg-white/5 border-white/10 focus:border-accent/50 rounded-xl h-12 text-white px-4 appearance-none" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="checkOut"
+                  render={({ field }) => (
+                    <FormItem className="space-y-1.5">
+                      <FormLabel className="text-white/70 text-xs uppercase tracking-widest font-medium flex items-center gap-2">
+                        <Calendar className="w-3.5 h-3.5 text-accent" /> Check-out
+                      </FormLabel>
+                      <FormControl>
+                        <Input type="date" className="bg-white/5 border-white/10 focus:border-accent/50 rounded-xl h-12 text-white px-4 appearance-none" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
+              <FormField
+                control={form.control}
+                name="guests"
+                render={({ field }) => (
+                  <FormItem className="space-y-1.5">
+                    <FormLabel className="text-white/70 text-xs uppercase tracking-widest font-medium flex items-center gap-2">
+                      <Users className="w-3.5 h-3.5 text-accent" /> Total Guests
+                    </FormLabel>
+                    <FormControl>
+                      <Input 
+                        type="number" 
+                        className="bg-white/5 border-white/10 focus:border-accent/50 rounded-xl h-12 text-white px-4" 
+                        {...field} 
+                        onChange={e => field.onChange(parseInt(e.target.value))}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="message"
+                render={({ field }) => (
+                  <FormItem className="space-y-1.5">
+                    <FormLabel className="text-white/70 text-xs uppercase tracking-widest font-medium flex items-center gap-2">
+                      <MessageSquare className="w-3.5 h-3.5 text-accent" /> Special Requests
+                    </FormLabel>
+                    <FormControl>
+                      <Textarea 
+                        placeholder="Any dietary preferences or questions?" 
+                        className="bg-white/5 border-white/10 focus:border-accent/50 rounded-xl min-h-[100px] text-white p-4 resize-none text-sm" 
+                        {...field} 
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <Button 
+                type="submit" 
+                className="w-full bg-accent hover:bg-accent/90 text-white h-14 rounded-xl text-lg font-medium shadow-xl shadow-accent/10 transition-all mt-4"
+                disabled={createInquiry.isPending}
               >
-                <Instagram className="w-4 h-4" />
-                @the_woodpecker_stay_
+                {createInquiry.isPending ? "Sending..." : "Submit Booking Request"}
+              </Button>
+            </form>
+          </Form>
+
+          <div className="mt-8 pt-8 border-t border-white/5 flex flex-col items-center gap-4">
+            <p className="text-white/40 text-xs uppercase tracking-widest font-medium">Or Contact Directly</p>
+            <div className="flex gap-4">
+              <a href="https://wa.me/918618212993" target="_blank" className="p-3 rounded-full bg-white/5 border border-white/10 text-accent hover:bg-accent hover:text-white transition-all">
+                <Phone className="w-5 h-5" />
               </a>
-            </div>
-            
-            <div className="grid grid-cols-3 gap-3">
-              {mockIgPosts.map((url, i) => (
-                <motion.a 
-                  key={i}
-                  href="https://www.instagram.com/the_woodpecker_stay_" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 * i }}
-                  className="block aspect-square rounded-xl overflow-hidden group relative"
-                >
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity z-10 flex items-center justify-center">
-                    <Instagram className="w-6 h-6 text-white" />
-                  </div>
-                  <img 
-                    src={url} 
-                    alt={`Instagram Post ${i + 1}`} 
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                </motion.a>
-              ))}
+              <a href="mailto:thewoodpeckerstay@gmail.com" className="p-3 rounded-full bg-white/5 border border-white/10 text-accent hover:bg-accent hover:text-white transition-all">
+                <Mail className="w-5 h-5" />
+              </a>
+              <a href="https://www.instagram.com/the_woodpecker_stay_" target="_blank" className="p-3 rounded-full bg-white/5 border border-white/10 text-accent hover:bg-accent hover:text-white transition-all">
+                <Instagram className="w-5 h-5" />
+              </a>
             </div>
           </div>
         </div>
