@@ -741,7 +741,7 @@ export default function Home() {
           <FadeIn delay={0.2}>
             <div className="w-full aspect-[21/9] min-h-[400px] rounded-[2.5rem] overflow-hidden shadow-2xl border border-white/10 group">
               <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15610.156553257855!2d75.92215919999999!3d12.0063234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba5dc4220b33c03%3A0xc47e3379659f0f97!2sThe%20Woodpecker%20homestay!5e0!3m2!1sen!2sin!4v1710156553257!5m2!1sen!2sin" 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3896.782012177341!2d75.92215919999999!3d12.0063234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba5dc4220b33c03%3A0xc47e3379659f0f97!2sThe%20Woodpecker%20homestay!5e0!3m2!1sen!2sin!4v1710156553257!5m2!1sen!2sin" 
                 className="w-full h-full grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" 
                 style={{ border: 0 }} 
                 allowFullScreen={true} 
@@ -911,7 +911,7 @@ export default function Home() {
       <footer className="bg-background py-20 px-6 border-t border-white/5">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 text-left">
           <div className="space-y-6">
-            <h3 className="font-display text-3xl text-white">The Woodpecker</h3>
+            <h3 className="font-display text-3xl text-white">The Woodpecker Homestay</h3>
             <p className="text-muted-foreground text-sm leading-relaxed">
               A premium riverside retreat nestled in the coffee heartlands of Kutta, South Kodagu. Experience nature in its purest form.
             </p>
@@ -931,42 +931,43 @@ export default function Home() {
               <a href="#" className="hover:text-accent transition-colors">Home</a>
               <a href="#about" className="hover:text-accent transition-colors">Our Story</a>
               <a href="#rooms" className="hover:text-accent transition-colors">Rooms & Suites</a>
+              <a href="#experiences" className="hover:text-accent transition-colors">Experiences</a>
               <a href="#reviews" className="hover:text-accent transition-colors">Guest Reviews</a>
-              <a href="#location" className="hover:text-accent transition-colors">How to Find Us</a>
+              <a href="#location" className="hover:text-accent transition-colors">Location</a>
             </nav>
           </div>
 
           <div className="space-y-6">
-            <h4 className="text-white font-display text-xl">Contact Us</h4>
+            <h4 className="text-white font-display text-xl">Contact Details</h4>
             <div className="flex flex-col gap-4 text-sm text-muted-foreground">
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-accent shrink-0" />
-                <span>Manchalli Village & Post, South Kodagu, Kutta – 571250</span>
+                <a href="https://maps.app.goo.gl/iDhQCrmEEytmzHjX8" target="_blank" className="hover:text-white transition-colors">Manchalli Village & Post, South Kodagu, Kutta – 571250</a>
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-accent shrink-0" />
-                <a href="tel:8618212993" className="hover:text-white transition-colors">+91 86182 12993</a>
+                <div className="flex flex-col">
+                  <a href="tel:8618212993" className="hover:text-white transition-colors">+91 86182 12993</a>
+                  <a href="tel:9902230943" className="hover:text-white transition-colors">+91 99022 30943</a>
+                </div>
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-accent shrink-0" />
                 <a href="mailto:thewoodpeckerstay@gmail.com" className="hover:text-white transition-colors">thewoodpeckerstay@gmail.com</a>
               </div>
+              <div className="flex items-center gap-3">
+                <Instagram className="w-5 h-5 text-accent shrink-0" />
+                <a href="https://www.instagram.com/the_woodpecker_stay_" target="_blank" className="hover:text-white transition-colors">@the_woodpecker_stay_</a>
+              </div>
             </div>
           </div>
 
           <div className="space-y-6">
-            <h4 className="text-white font-display text-xl">Instagram Feed</h4>
+            <h4 className="text-white font-display text-xl">Property Gallery</h4>
             <div className="grid grid-cols-3 gap-2">
-              {[
-                "@assets/IMG-20260303-WA0035_1772635736295.jpg",
-                "@assets/IMG-20260303-WA0034_1772635736329.jpg",
-                "@assets/IMG-20260303-WA0022_1772635736690.jpg",
-                heroImg,
-                gardenImg,
-                familyRoomImg
-              ].map((img, i) => (
+              {[heroImg, gardenImg, familyRoomImg, plantationRoomImg, groupRoomImg, campfireImg].map((img, i) => (
                 <div key={i} className="aspect-square rounded-lg overflow-hidden border border-white/5">
-                  <img src={img} className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" alt="Instagram preview" />
+                  <img src={img} className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" alt="Homestay" />
                 </div>
               ))}
             </div>
@@ -975,11 +976,13 @@ export default function Home() {
         
         <div className="max-w-7xl mx-auto mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
           <p className="text-muted-foreground text-xs uppercase tracking-widest">
-            © 2024 The Woodpecker Homestay. All Rights Reserved.
+            © {new Date().getFullYear()} The Woodpecker Homestay. All Rights Reserved.
           </p>
-          <p className="text-accent text-xs uppercase tracking-[0.2em]">
-            Nature Retreat | Kutta | South Kodagu
-          </p>
+          <div className="flex items-center gap-4">
+             <a href="https://maps.app.goo.gl/iDhQCrmEEytmzHjX8" target="_blank" className="text-accent text-xs uppercase tracking-widest hover:text-white transition-colors flex items-center gap-1">
+               <MapPin className="w-3 h-3" /> View on Google Maps
+             </a>
+          </div>
         </div>
       </footer>
     </div>
