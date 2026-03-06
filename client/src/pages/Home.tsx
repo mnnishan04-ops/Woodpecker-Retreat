@@ -9,7 +9,7 @@ import { BookingModal } from "@/components/BookingModal";
 import { 
   Volume2, VolumeX, MapPin, Coffee, Droplets, Map, CheckCircle2, 
   Thermometer, Flame, Sunrise, Users, Tent, Info, Calendar, UserPlus, MessageSquare,
-  Star, Quote, Camera, Plus
+  Star, Quote, Camera, Plus, Instagram, Mail, Phone
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
