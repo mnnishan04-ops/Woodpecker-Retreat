@@ -8,7 +8,8 @@ import { useCreateInquiry } from "@/hooks/use-inquiries";
 import { BookingModal } from "@/components/BookingModal";
 import { 
   Volume2, VolumeX, MapPin, Coffee, Droplets, Map, CheckCircle2, 
-  Thermometer, Flame, Sunrise, Users, Tent, Info, Calendar, UserPlus, MessageSquare
+  Thermometer, Flame, Sunrise, Users, Tent, Info, Calendar, UserPlus, MessageSquare,
+  Star, Quote, Camera, Plus
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -23,7 +24,10 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Card, CardContent } from "@/components/ui/card";
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTrigger, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { useReviews, useCreateReview } from "@/hooks/use-reviews";
+import { useToast } from "@/hooks/use-toast";
+import { insertReviewSchema, type InsertReview } from "@shared/schema";
 
 // Import local assets
 import heroImg from "@assets/IMG-20260303-WA0031_1772635736461.jpg";
@@ -57,6 +61,29 @@ export default function Home() {
   const { scrollYProgress } = useScroll();
   const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
   const heroOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+
+  const { toast } = useToast();
+  const { data: reviews = [] } = useReviews();
+  const createReview = useCreateReview();
+
+  const reviewForm = useForm<InsertReview>({
+    resolver: zodResolver(insertReviewSchema),
+    defaultValues: {
+      name: "",
+      rating: 5,
+      comment: "",
+      photoUrl: "",
+    },
+  });
+
+  function onReviewSubmit(values: InsertReview) {
+    createReview.mutate(values, {
+      onSuccess: () => {
+        toast({ title: "Review Submitted", description: "Thank you for your feedback!" });
+        reviewForm.reset();
+      },
+    });
+  }
 
   // Handle scroll for navbar
   useEffect(() => {
@@ -116,13 +143,20 @@ export default function Home() {
           <div className="font-display text-2xl font-medium tracking-wider text-white">
             The Woodpecker
           </div>
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-8">
+            <div className="hidden lg:flex items-center gap-8 text-sm font-medium text-white/70 uppercase tracking-widest">
+              <a href="#" className="hover:text-accent transition-colors">Home</a>
+              <a href="#about" className="hover:text-accent transition-colors">About</a>
+              <a href="#rooms" className="hover:text-accent transition-colors">Rooms</a>
+              <a href="#experiences" className="hover:text-accent transition-colors">Experiences</a>
+              <a href="#reviews" className="hover:text-accent transition-colors">Reviews</a>
+              <a href="#location" className="hover:text-accent transition-colors">Location</a>
+            </div>
             <button 
               onClick={toggleSound}
               className="hidden md:flex items-center gap-2 text-sm text-white/80 hover:text-white transition-colors"
             >
               {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
-              <span className="tracking-wide">Enable Forest Ambience</span>
             </button>
             <Button 
               onClick={() => setIsModalOpen(true)}
@@ -249,7 +283,7 @@ export default function Home() {
       </section>
 
       {/* Stay Options */}
-      <section className="py-24 px-6 max-w-7xl mx-auto">
+      <section id="rooms" className="py-24 px-6 max-w-7xl mx-auto">
         <FadeIn className="text-center mb-20">
           <h2 className="font-display text-4xl md:text-5xl text-white mb-4">Stay Options</h2>
           <div className="h-px w-16 bg-accent mx-auto" />
@@ -463,7 +497,7 @@ export default function Home() {
       </section>
 
       {/* Nearby Experiences */}
-      <section className="py-24 px-6 max-w-7xl mx-auto">
+      <section id="experiences" className="py-24 px-6 max-w-7xl mx-auto">
         <FadeIn className="mb-16 md:flex justify-between items-end">
           <div>
             <h2 className="font-display text-4xl text-white mb-4">Nearby Experiences</h2>
@@ -535,6 +569,205 @@ export default function Home() {
               </Dialog>
             </FadeIn>
           ))}
+        </div>
+      </section>
+
+      {/* Amenities Section */}
+      <section className="py-24 px-6 bg-[#0a1a14]">
+        <div className="max-w-7xl mx-auto">
+          <FadeIn className="text-center mb-16">
+            <h2 className="font-display text-4xl md:text-5xl text-white mb-4">Modern Amenities</h2>
+            <p className="text-muted-foreground">Everything you need for a comfortable retreat in the wild.</p>
+          </FadeIn>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {[
+              { icon: <Droplets />, label: "Hot Water", desc: "24-hour availability" },
+              { icon: <Users />, label: "Family Friendly", desc: "Safe for all ages" },
+              { icon: <Flame />, label: "Bonfire", desc: "Riverside evenings" },
+              { icon: <Map />, label: "Forest View", desc: "Wake up to greenery" },
+              { icon: <Sunrise />, label: "Breakfast", desc: "Included in stay" },
+              { icon: <Coffee />, label: "Coffee/Tea", desc: "Fresh estate brew" },
+              { icon: <Info />, label: "Peaceful", desc: "Zero noise pollution" },
+              { icon: <MapPin />, label: "Parking", desc: "Free on-site space" }
+            ].map((item, i) => (
+              <FadeIn key={i} delay={i * 0.05} className="glass-panel p-8 rounded-3xl text-center group hover:bg-accent/10 transition-colors">
+                <div className="text-accent mb-4 flex justify-center group-hover:scale-110 transition-transform">{item.icon}</div>
+                <h4 className="text-white font-medium mb-1">{item.label}</h4>
+                <p className="text-white/40 text-xs uppercase tracking-widest">{item.desc}</p>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Guest Reviews Section */}
+      <section id="reviews" className="py-24 px-6 bg-secondary/10">
+        <div className="max-w-7xl mx-auto">
+          <FadeIn className="text-center mb-16 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div className="text-left">
+              <h2 className="font-display text-4xl text-white mb-4">Guest Reviews</h2>
+              <p className="text-muted-foreground">Hear from those who have found peace at The Woodpecker.</p>
+            </div>
+            
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button className="bg-accent hover:bg-accent/90 text-white rounded-full px-8 py-6">
+                  <Plus className="w-5 h-5 mr-2" /> Write a Review
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="bg-background/95 backdrop-blur-xl border-white/10 text-white max-w-lg rounded-[2rem]">
+                <DialogHeader>
+                  <DialogTitle className="font-display text-2xl">Share Your Experience</DialogTitle>
+                  <DialogDescription className="text-white/60">Your feedback helps others discover the magic of our homestay.</DialogDescription>
+                </DialogHeader>
+                
+                <Form {...reviewForm}>
+                  <form onSubmit={reviewForm.handleSubmit(onReviewSubmit)} className="space-y-6 pt-4">
+                    <FormField
+                      control={reviewForm.control}
+                      name="name"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Your Name</FormLabel>
+                          <FormControl>
+                            <Input placeholder="Enter your name" className="bg-white/5 border-white/10 rounded-xl" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={reviewForm.control}
+                      name="rating"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Rating</FormLabel>
+                          <FormControl>
+                            <div className="flex gap-2">
+                              {[1, 2, 3, 4, 5].map((star) => (
+                                <button
+                                  key={star}
+                                  type="button"
+                                  onClick={() => field.onChange(star)}
+                                  className={`p-1 transition-colors ${star <= field.value ? 'text-accent' : 'text-white/20'}`}
+                                >
+                                  <Star className="w-8 h-8 fill-current" />
+                                </button>
+                              ))}
+                            </div>
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={reviewForm.control}
+                      name="comment"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Your Review</FormLabel>
+                          <FormControl>
+                            <Textarea placeholder="How was your stay?" className="bg-white/5 border-white/10 rounded-xl min-h-[100px]" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={reviewForm.control}
+                      name="photoUrl"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="flex items-center gap-2">
+                            <Camera className="w-4 h-4" /> Photo URL (Optional)
+                          </FormLabel>
+                          <FormControl>
+                            <Input placeholder="Link to your photo" className="bg-white/5 border-white/10 rounded-xl" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <Button type="submit" className="w-full bg-accent hover:bg-accent/90 text-white h-12 rounded-xl" disabled={createReview.isPending}>
+                      {createReview.isPending ? "Submitting..." : "Post Review"}
+                    </Button>
+                  </form>
+                </Form>
+              </DialogContent>
+            </Dialog>
+          </FadeIn>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {reviews.length > 0 ? reviews.map((review, idx) => (
+              <FadeIn key={review.id} delay={idx * 0.1}>
+                <Card className="bg-white/5 border-white/10 backdrop-blur-md rounded-[2rem] h-full overflow-hidden group hover:bg-white/10 transition-all duration-500">
+                  <CardContent className="p-8 flex flex-col h-full">
+                    <div className="flex gap-1 mb-6">
+                      {[...Array(review.rating)].map((_, i) => (
+                        <Star key={i} className="w-4 h-4 fill-accent text-accent" />
+                      ))}
+                    </div>
+                    <Quote className="w-10 h-10 text-accent/20 mb-4 group-hover:scale-110 transition-transform duration-500" />
+                    <p className="text-white/80 leading-relaxed italic mb-8 flex-grow">"{review.comment}"</p>
+                    <div className="flex items-center gap-4 border-t border-white/5 pt-6">
+                      <div className="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center text-accent font-display text-xl">
+                        {review.name.charAt(0)}
+                      </div>
+                      <div>
+                        <h4 className="text-white font-medium">{review.name}</h4>
+                        <p className="text-muted-foreground text-xs uppercase tracking-widest">Verified Guest</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </FadeIn>
+            )) : (
+              <div className="col-span-full text-center py-20 bg-white/5 rounded-[2rem] border border-dashed border-white/10">
+                <p className="text-muted-foreground">No reviews yet. Be the first to share your experience!</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Find Us Section */}
+      <section id="location" className="py-24 px-6 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto">
+          <FadeIn className="text-center mb-16">
+            <h2 className="font-display text-4xl md:text-5xl text-white mb-4">Find Us</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">Your journey into the wild begins here. We are located in the heart of Manchalli, Kutta.</p>
+          </FadeIn>
+          
+          <FadeIn delay={0.2}>
+            <div className="w-full aspect-[21/9] min-h-[400px] rounded-[2.5rem] overflow-hidden shadow-2xl border border-white/10 group">
+              <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15610.156553257855!2d75.92215919999999!3d12.0063234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba5dc4220b33c03%3A0xc47e3379659f0f97!2sThe%20Woodpecker%20homestay!5e0!3m2!1sen!2sin!4v1710156553257!5m2!1sen!2sin" 
+                className="w-full h-full grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" 
+                style={{ border: 0 }} 
+                allowFullScreen={true} 
+                loading="lazy" 
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+            
+            <div className="grid md:grid-cols-3 gap-8 mt-12">
+              <div className="glass-panel p-8 rounded-3xl text-center">
+                <MapPin className="w-8 h-8 text-accent mx-auto mb-4" />
+                <h4 className="text-white font-display text-xl mb-2">Address</h4>
+                <p className="text-muted-foreground text-sm">Manchalli Village & Post, South Kodagu, Kutta – 571250</p>
+              </div>
+              <div className="glass-panel p-8 rounded-3xl text-center">
+                <Coffee className="w-8 h-8 text-accent mx-auto mb-4" />
+                <h4 className="text-white font-display text-xl mb-2">Nearby</h4>
+                <p className="text-muted-foreground text-sm">Close to Iruppu Falls, Nagarhole Safari, and Brahmagiri Trek</p>
+              </div>
+              <div className="glass-panel p-8 rounded-3xl text-center">
+                <Sunrise className="w-8 h-8 text-accent mx-auto mb-4" />
+                <h4 className="text-white font-display text-xl mb-2">Atmosphere</h4>
+                <p className="text-muted-foreground text-sm">Surrounded by coffee plantations and a natural stream</p>
+              </div>
+            </div>
+          </FadeIn>
         </div>
       </section>
 
@@ -675,21 +908,77 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-background py-12 px-6 border-t border-white/5 text-center">
-        <div className="max-w-4xl mx-auto">
-          <h3 className="font-display text-2xl text-white mb-6">The Woodpecker Homestay</h3>
-          <div className="flex flex-col md:flex-row justify-center items-center gap-4 text-sm text-muted-foreground mb-8">
-            <span className="flex items-center gap-2"><MapPin className="w-4 h-4" /> Manchalli Village & Post, South Kodagu, Kutta – 571250</span>
-            <span className="hidden md:inline text-white/20">|</span>
-            <a href="tel:8618212993" className="hover:text-white transition-colors">+91 86182 12993</a>
-            <span className="hidden md:inline text-white/20">|</span>
-            <a href="mailto:thewoodpeckerstay@gmail.com" className="hover:text-white transition-colors">thewoodpeckerstay@gmail.com</a>
+      <footer className="bg-background py-20 px-6 border-t border-white/5">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 text-left">
+          <div className="space-y-6">
+            <h3 className="font-display text-3xl text-white">The Woodpecker</h3>
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              A premium riverside retreat nestled in the coffee heartlands of Kutta, South Kodagu. Experience nature in its purest form.
+            </p>
+            <div className="flex gap-4">
+              <a href="https://www.instagram.com/the_woodpecker_stay_" target="_blank" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-accent hover:bg-accent hover:text-white transition-all">
+                <Instagram className="w-5 h-5" />
+              </a>
+              <a href="mailto:thewoodpeckerstay@gmail.com" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-accent hover:bg-accent hover:text-white transition-all">
+                <Mail className="w-5 h-5" />
+              </a>
+            </div>
           </div>
-          
-          <div className="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent mb-8" />
-          
-          <p className="text-accent text-sm uppercase tracking-[0.2em]">
-            Homestay in Kutta | Stay near Nagarhole | Riverside Stay in Coorg
+
+          <div className="space-y-6">
+            <h4 className="text-white font-display text-xl">Quick Links</h4>
+            <nav className="flex flex-col gap-3 text-sm text-muted-foreground">
+              <a href="#" className="hover:text-accent transition-colors">Home</a>
+              <a href="#about" className="hover:text-accent transition-colors">Our Story</a>
+              <a href="#rooms" className="hover:text-accent transition-colors">Rooms & Suites</a>
+              <a href="#reviews" className="hover:text-accent transition-colors">Guest Reviews</a>
+              <a href="#location" className="hover:text-accent transition-colors">How to Find Us</a>
+            </nav>
+          </div>
+
+          <div className="space-y-6">
+            <h4 className="text-white font-display text-xl">Contact Us</h4>
+            <div className="flex flex-col gap-4 text-sm text-muted-foreground">
+              <div className="flex items-start gap-3">
+                <MapPin className="w-5 h-5 text-accent shrink-0" />
+                <span>Manchalli Village & Post, South Kodagu, Kutta – 571250</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <Phone className="w-5 h-5 text-accent shrink-0" />
+                <a href="tel:8618212993" className="hover:text-white transition-colors">+91 86182 12993</a>
+              </div>
+              <div className="flex items-center gap-3">
+                <Mail className="w-5 h-5 text-accent shrink-0" />
+                <a href="mailto:thewoodpeckerstay@gmail.com" className="hover:text-white transition-colors">thewoodpeckerstay@gmail.com</a>
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-6">
+            <h4 className="text-white font-display text-xl">Instagram Feed</h4>
+            <div className="grid grid-cols-3 gap-2">
+              {[
+                "@assets/IMG-20260303-WA0035_1772635736295.jpg",
+                "@assets/IMG-20260303-WA0034_1772635736329.jpg",
+                "@assets/IMG-20260303-WA0022_1772635736690.jpg",
+                heroImg,
+                gardenImg,
+                familyRoomImg
+              ].map((img, i) => (
+                <div key={i} className="aspect-square rounded-lg overflow-hidden border border-white/5">
+                  <img src={img} className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" alt="Instagram preview" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+        
+        <div className="max-w-7xl mx-auto mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+          <p className="text-muted-foreground text-xs uppercase tracking-widest">
+            © 2024 The Woodpecker Homestay. All Rights Reserved.
+          </p>
+          <p className="text-accent text-xs uppercase tracking-[0.2em]">
+            Nature Retreat | Kutta | South Kodagu
           </p>
         </div>
       </footer>

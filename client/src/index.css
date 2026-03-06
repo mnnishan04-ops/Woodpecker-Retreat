@@ -64,6 +64,10 @@
     --ring: 130 25% 40%;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-background text-foreground antialiased selection:bg-accent/30 selection:text-accent-foreground;
     font-family: var(--font-sans);
