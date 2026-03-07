@@ -9,7 +9,7 @@ import { BookingModal } from "@/components/BookingModal";
 import { 
   Volume2, VolumeX, MapPin, Coffee, Droplets, Map, CheckCircle2, 
   Thermometer, Flame, Sunrise, Users, Tent, Info, Calendar, UserPlus, MessageSquare,
-  Star, Quote, Camera, Plus, Instagram, Mail, Phone
+  Star, Quote, Camera, Plus, Instagram, Mail, Phone, Compass, ArrowRight
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -51,6 +51,76 @@ const FadeIn = ({ children, delay = 0, className = "" }: { children: React.React
     {children}
   </motion.div>
 );
+
+// Panoramic Tour Component
+const PanoramicTour = () => {
+  const [activeTab, setActiveTab] = useState(0);
+  const panoramas = [
+    { img: heroImg, title: "Riverside Sanctuary", desc: "The calming presence of the Kutta river right at our doorstep." },
+    { img: exteriorImg, title: "Property Grounds", desc: "Traditional architecture blended with modern forest living." },
+    { img: gardenImg, title: "Estate Gardens", desc: "Lush greenery and aromatic coffee blossoms surrounding your stay." },
+    { img: plantationRoomImg, title: "Room Interiors", desc: "Elegant, cozy spaces designed for ultimate relaxation." }
+  ];
+
+  return (
+    <div className="space-y-10">
+      <div className="relative aspect-[21/9] rounded-[2.5rem] overflow-hidden border border-white/10 group shadow-2xl bg-black">
+        <motion.div 
+          key={activeTab}
+          initial={{ opacity: 0, scale: 1.1 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.5 }}
+          className="absolute inset-0 w-full h-full"
+        >
+          <motion.div 
+            className="w-[120%] h-full flex"
+            animate={{ x: ["-10%", "0%", "-10%"] }}
+            transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+          >
+            <img src={panoramas[activeTab].img} className="w-full h-full object-cover" alt="Panorama" />
+          </motion.div>
+        </motion.div>
+        
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+        
+        <div className="absolute bottom-8 left-8 right-8 z-10 flex flex-col md:flex-row justify-between items-end gap-6">
+          <div className="space-y-2">
+            <div className="flex items-center gap-3 bg-accent px-4 py-1.5 rounded-full w-fit">
+              <Compass className="w-4 h-4 text-white animate-spin-slow" />
+              <span className="text-white font-medium uppercase tracking-[0.2em] text-[10px]">360° Immersive Experience</span>
+            </div>
+            <h3 className="font-display text-3xl text-white">{panoramas[activeTab].title}</h3>
+            <p className="text-white/70 max-w-lg text-sm">{panoramas[activeTab].desc}</p>
+          </div>
+          
+          <div className="flex gap-2">
+            {panoramas.map((_, i) => (
+              <button 
+                key={i} 
+                onClick={() => setActiveTab(i)}
+                className={`h-1.5 rounded-full transition-all duration-500 ${activeTab === i ? 'w-12 bg-accent' : 'w-3 bg-white/20 hover:bg-white/40'}`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+      
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {panoramas.map((p, i) => (
+          <button 
+            key={i} 
+            onClick={() => setActiveTab(i)}
+            className={`group relative aspect-video rounded-2xl overflow-hidden border transition-all duration-500 ${activeTab === i ? 'border-accent ring-4 ring-accent/20' : 'border-white/5 grayscale hover:grayscale-0'}`}
+          >
+            <img src={p.img} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt={p.title} />
+            <div className={`absolute inset-0 transition-opacity duration-500 ${activeTab === i ? 'bg-transparent' : 'bg-black/40 group-hover:bg-transparent'}`} />
+            <span className="absolute bottom-3 left-3 text-[10px] text-white font-medium uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">{p.title}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+};
 
 export default function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -148,6 +218,7 @@ export default function Home() {
               <a href="#" className="hover:text-accent transition-colors">Home</a>
               <a href="#about" className="hover:text-accent transition-colors">About</a>
               <a href="#rooms" className="hover:text-accent transition-colors">Rooms</a>
+              <a href="#tour" className="hover:text-accent transition-colors">Virtual Tour</a>
               <a href="#experiences" className="hover:text-accent transition-colors">Experiences</a>
               <a href="#reviews" className="hover:text-accent transition-colors">Reviews</a>
               <a href="#location" className="hover:text-accent transition-colors">Location</a>
@@ -385,6 +456,20 @@ export default function Home() {
             </div>
           </div>
         </FadeIn>
+      </section>
+
+      {/* Virtual Tour Section */}
+      <section id="tour" className="py-24 px-6 bg-secondary/10 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto">
+          <FadeIn className="text-center mb-16">
+            <h2 className="font-display text-4xl md:text-5xl text-white mb-4">Virtual Forest Tour</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">Immerse yourself in our riverside sanctuary with our interactive panoramic experience.</p>
+          </FadeIn>
+          
+          <FadeIn delay={0.2}>
+            <PanoramicTour />
+          </FadeIn>
+        </div>
       </section>
 
       {/* Tariff Section */}
