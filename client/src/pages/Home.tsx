@@ -179,57 +179,42 @@ export default function Home() {
             alt="Riverside Stream at Kutta" 
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/60 to-background" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/20 to-background/90" />
+          <div className="absolute inset-0 bg-primary/20 mix-blend-multiply" />
         </motion.div>
 
-        <div className="relative z-10 text-center px-6 max-w-4xl mx-auto mt-20">
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.2 }}
-            className="font-display text-5xl md:text-7xl lg:text-8xl text-white mb-6 leading-tight"
-          >
-            The Woodpecker Homestay
-          </motion.h1>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.4 }}
-            className="h-px w-24 bg-accent mx-auto mb-6"
-          />
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.6 }}
-            className="text-xl md:text-2xl text-white/90 font-light tracking-wide mb-4"
-          >
-            A Riverside Retreat in Kutta, Coorg
-          </motion.p>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.8 }}
-            className="text-lg text-white/70 max-w-2xl mx-auto mb-12"
-          >
-            Wake up to flowing waters, whispering trees, and the rhythm of the wild.
-          </motion.p>
+        <div className="relative z-10 text-center px-6 max-w-5xl mx-auto mt-20">
+          <FadeIn>
+            <span className="inline-block text-accent text-sm md:text-base font-medium tracking-[0.3em] uppercase mb-4 opacity-90">
+              Riverside Retreat • Coorg
+            </span>
+            <h1 className="font-display text-5xl md:text-7xl lg:text-8xl text-white mb-6 leading-tight tracking-tight">
+              The Woodpecker Homestay
+            </h1>
+            <div className="h-[1px] w-32 bg-accent/40 mx-auto mb-8 shadow-[0_0_10px_rgba(180,140,80,0.3)]" />
+            <p className="text-xl md:text-2xl text-white/80 font-light tracking-wide mb-12 max-w-2xl mx-auto leading-relaxed">
+              Wake up to flowing waters, whispering trees, and the rhythm of the wild.
+            </p>
 
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 1 }}
-            className="flex flex-col sm:flex-row gap-6 justify-center items-center"
-          >
-            <button onClick={() => setIsModalOpen(true)} className="px-8 py-4 rounded-full glass-button text-lg w-full sm:w-auto">
-              Reserve Your Stay
-            </button>
-            <button 
-              onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
-              className="px-8 py-4 rounded-full border border-white/20 text-white hover:bg-white/5 transition-all text-lg w-full sm:w-auto"
-            >
-              Explore the Retreat
-            </button>
-          </motion.div>
+            <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
+              <motion.button 
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => setIsModalOpen(true)} 
+                className="px-10 py-4 rounded-full bg-accent text-white text-lg font-medium shadow-xl shadow-accent/20 hover:bg-accent/90 transition-all w-full sm:w-auto"
+              >
+                Reserve Your Stay
+              </motion.button>
+              <motion.button 
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
+                className="px-10 py-4 rounded-full border border-white/20 text-white hover:bg-white/5 transition-all text-lg font-medium backdrop-blur-sm w-full sm:w-auto"
+              >
+                Explore the Retreat
+              </motion.button>
+            </div>
+          </FadeIn>
         </div>
       </section>
 
