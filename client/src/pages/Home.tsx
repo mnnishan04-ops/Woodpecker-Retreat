@@ -38,6 +38,8 @@ import campfireImg from "@assets/IMG-20260303-WA0027_1772845898390.jpg";
 import waterfallImg from "@assets/1543954058_44797851_2571112446248834_7097048030569824256_o_257_1772845898083.jpg";
 import exteriorImg from "@assets/IMG-20260303-WA0026_1772845898438.jpg";
 import gardenImg from "@assets/IMG-20260303-WA0023_1772845898631.jpg";
+import gazeboImg1 from "@assets/IMG-20260303-WA0034_1772846413394.jpg";
+import gazeboImg2 from "@assets/IMG-20260303-WA0035_1772846432370.jpg";
 
 // Experience assets
 import irpuFallsImg from "@assets/1543954058_44797851_2571112446248834_7097048030569824256_o_257_1772845898083.jpg";
@@ -567,23 +569,67 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Campfire Section */}
-      <section className="relative py-32 overflow-hidden flex items-center justify-center">
-        <div className="absolute inset-0 z-0">
-          <img src={campfireImg} alt="Campfire Evenings" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-black/70" />
-        </div>
-        
-        <FadeIn className="relative z-10 text-center max-w-3xl px-6">
-          <div className="w-20 h-20 mx-auto rounded-full flex items-center justify-center ember-glow-box mb-8">
-            <Flame className="w-10 h-10 text-[#e25822]" />
+      {/* Gazebo Section */}
+      <section id="gazebo" className="py-24 px-6 bg-[#0a1a14] relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col lg:flex-row gap-16 items-center">
+            <div className="w-full lg:w-1/2 space-y-8">
+              <FadeIn>
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 text-accent text-sm font-medium mb-4">
+                  <Coffee className="w-4 h-4" />
+                  <span>Estate Sanctuary</span>
+                </div>
+                <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-white mb-6 leading-tight">
+                  The Estate Gazebo
+                </h2>
+                <p className="text-lg md:text-xl text-white/70 font-light leading-relaxed">
+                  A peaceful corner tucked away within our coffee plantation. Our traditional gazebo is designed as a quiet retreat for those moments when you want to truly disconnect.
+                </p>
+                <div className="grid sm:grid-cols-2 gap-6 pt-4">
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-accent shrink-0">
+                      <Quote className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h4 className="text-white font-medium mb-1">Read & Reflect</h4>
+                      <p className="text-white/40 text-sm">Perfect lighting and silence for your favorite book.</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-accent shrink-0">
+                      <Sunrise className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h4 className="text-white font-medium mb-1">Morning Coffee</h4>
+                      <p className="text-white/40 text-sm">Enjoy your estate brew surrounded by birdsong.</p>
+                    </div>
+                  </div>
+                </div>
+              </FadeIn>
+            </div>
+            
+            <div className="w-full lg:w-1/2">
+              <FadeIn delay={0.2}>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-4">
+                    <div className="aspect-[4/5] rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl">
+                      <img src={gazeboImg1} alt="Gazebo Interior" className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" />
+                    </div>
+                    <div className="aspect-square rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl">
+                      <img src={gardenImg} alt="Estate View" className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" />
+                    </div>
+                  </div>
+                  <div className="pt-12">
+                    <div className="aspect-[4/6] rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl">
+                      <img src={gazeboImg2} alt="Gazebo View" className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" />
+                    </div>
+                  </div>
+                </div>
+              </FadeIn>
+            </div>
           </div>
-          <h2 className="font-display text-4xl md:text-6xl text-white mb-6 ember-text-glow">Riverside Campfire Evenings</h2>
-          <p className="text-xl text-white/80 font-light leading-relaxed">
-            As the sun dips behind the canopy, gather around the warmth of the fire. 
-            Share stories, listen to the nocturnal symphony of the forest, and let the embers guide you into the night.
-          </p>
-        </FadeIn>
+        </div>
       </section>
 
       {/* Nearby Experiences */}
