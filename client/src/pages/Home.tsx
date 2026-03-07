@@ -30,14 +30,30 @@ import { useToast } from "@/hooks/use-toast";
 import { insertReviewSchema, type InsertReview } from "@shared/schema";
 
 // Import local assets
-import heroImg from "@assets/IMG-20260303-WA0031_1772635736461.jpg";
-import familyRoomImg from "@assets/IMG-20260303-WA0032_1772635736368.jpg";
-import plantationRoomImg from "@assets/IMG-20260303-WA0024_1772635736655.jpg";
-import groupRoomImg from "@assets/IMG-20260303-WA0030_1772635736581.jpg";
-import campfireImg from "@assets/IMG-20260303-WA0027_1772635736506.jpg";
-import waterfallImg from "@assets/IMG-20260303-WA0033_1772635736411.jpg";
-import exteriorImg from "@assets/IMG-20260303-WA0026_1772635736615.jpg";
-import gardenImg from "@assets/IMG-20260303-WA0023_1772635736727.jpg";
+import heroImg from "@assets/IMG-20260303-WA0031_1772845898479.jpg";
+import familyRoomImg from "@assets/IMG-20260303-WA0032_1772845898296.jpg";
+import plantationRoomImg from "@assets/IMG-20260303-WA0024_1772845898560.jpg";
+import groupRoomImg from "@assets/IMG-20260303-WA0030_1772845898342.jpg";
+import campfireImg from "@assets/IMG-20260303-WA0027_1772845898390.jpg";
+import waterfallImg from "@assets/1543954058_44797851_2571112446248834_7097048030569824256_o_257_1772845898083.jpg";
+import exteriorImg from "@assets/IMG-20260303-WA0026_1772845898438.jpg";
+import gardenImg from "@assets/IMG-20260303-WA0023_1772845898631.jpg";
+
+// Experience assets
+import irpuFallsImg from "@assets/1543954058_44797851_2571112446248834_7097048030569824256_o_257_1772845898083.jpg";
+import nagarholeSafariImg from "@assets/karnataka-has-suspended-safaris-at-bandipur-and-nagarhole-tige_1772845898108.jpg";
+import brahmagiriTrekImg from "@assets/brahmagiri1_1772845898128.jpg";
+
+// Virtual Tour assets
+import vtImg1 from "@assets/IMG-20260303-WA0036_1772845898151.jpg";
+import vtImg2 from "@assets/IMG-20260303-WA0037_1772845898180.jpg";
+import vtImg3 from "@assets/IMG-20260303-WA0034_1772845898216.jpg";
+import vtImg4 from "@assets/IMG-20260303-WA0033_1772845898255.jpg";
+import vtImg5 from "@assets/IMG-20260303-WA0031_1772845898479.jpg";
+import vtImg6 from "@assets/IMG-20260303-WA0025_1772845898521.jpg";
+import vtImg7 from "@assets/IMG-20260303-WA0022_1772845898594.jpg";
+import vtImg8 from "@assets/IMG-20260303-WA0021_1772845898671.jpg";
+import vtImg9 from "@assets/IMG-20260303-WA0018_1772845898702.jpg";
 
 // Reusable animated container
 const FadeIn = ({ children, delay = 0, className = "" }: { children: React.ReactNode, delay?: number, className?: string }) => (
@@ -56,10 +72,15 @@ const FadeIn = ({ children, delay = 0, className = "" }: { children: React.React
 const PanoramicTour = () => {
   const [activeTab, setActiveTab] = useState(0);
   const panoramas = [
-    { img: heroImg, title: "Riverside Sanctuary", desc: "The calming presence of the Kutta river right at our doorstep." },
-    { img: exteriorImg, title: "Property Grounds", desc: "Traditional architecture blended with modern forest living." },
-    { img: gardenImg, title: "Estate Gardens", desc: "Lush greenery and aromatic coffee blossoms surrounding your stay." },
-    { img: plantationRoomImg, title: "Room Interiors", desc: "Elegant, cozy spaces designed for ultimate relaxation." }
+    { img: vtImg1, title: "Property Entrance", desc: "Welcome to The Woodpecker Homestay." },
+    { img: vtImg2, title: "Estate Path", desc: "A walk through our coffee plantations." },
+    { img: vtImg3, title: "Outdoor Seating", desc: "Perfect for morning coffee and birdwatching." },
+    { img: vtImg4, title: "Riverside View", desc: "The calming Kutta river right at our edge." },
+    { img: vtImg5, title: "Bedroom", desc: "Comfortable and cozy rooms for a restful stay." },
+    { img: vtImg6, title: "Veranda", desc: "Relax and enjoy the forest breeze." },
+    { img: vtImg7, title: "Lush Exteriors", desc: "Surrounded by nature on all sides." },
+    { img: vtImg8, title: "River Bank", desc: "Private access to the natural stream." },
+    { img: vtImg9, title: "Main Cottage", desc: "Traditional architecture with modern comfort." }
   ];
 
   return (
@@ -105,16 +126,15 @@ const PanoramicTour = () => {
         </div>
       </div>
       
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-3 md:grid-cols-5 lg:grid-cols-9 gap-2">
         {panoramas.map((p, i) => (
           <button 
             key={i} 
             onClick={() => setActiveTab(i)}
-            className={`group relative aspect-video rounded-2xl overflow-hidden border transition-all duration-500 ${activeTab === i ? 'border-accent ring-4 ring-accent/20' : 'border-white/5 grayscale hover:grayscale-0'}`}
+            className={`group relative aspect-video rounded-xl overflow-hidden border transition-all duration-500 ${activeTab === i ? 'border-accent ring-2 ring-accent/20' : 'border-white/5 grayscale hover:grayscale-0'}`}
           >
             <img src={p.img} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt={p.title} />
             <div className={`absolute inset-0 transition-opacity duration-500 ${activeTab === i ? 'bg-transparent' : 'bg-black/40 group-hover:bg-transparent'}`} />
-            <span className="absolute bottom-3 left-3 text-[10px] text-white font-medium uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">{p.title}</span>
           </button>
         ))}
       </div>
@@ -585,19 +605,19 @@ export default function Home() {
               longDesc: "The estates around Kutta are famous for their high-quality coffee and spice production. Guided walks offer a deep dive into the cultivation of coffee, from the white blossoms of February to the red cherries of winter. You'll also see pepper vines climbing tall shade trees, vanilla, and cocoa."
             },
             { 
-              img: "https://images.unsplash.com/photo-1590050752117-23a9d7fc0b5d?w=800&h=1000&fit=crop", 
+              img: irpuFallsImg, 
               title: "Iruppu Waterfalls",
               desc: "A magnificent 170ft cascade in the Brahmagiri range. Legend says the river was created by an arrow from Lord Rama's brother.",
               longDesc: "Located in the Brahmagiri Range of Kodagu district, Iruppu Falls is a fresh water cascade. It is also known as the Lakshmana Tirtha Falls, derived from the name of the tributary of Cauvery which starts from these falls. A forest trail leads from the entrance to the falls, offering a misty, refreshing experience."
             },
             { 
-              img: "https://images.unsplash.com/photo-1581012733671-91c07b608fe5?w=800&h=1000&fit=crop", 
+              img: nagarholeSafariImg, 
               title: "Nagarhole Safari",
               desc: "Home to the highest density of tigers in India. Spot elephants, leopards, and over 270 species of birds in this pristine reserve.",
               longDesc: "Nagarhole National Park, also known as Rajiv Gandhi National Park, is a wildlife haven. It is part of the Nilgiri Biosphere Reserve and is famous for its rich population of tigers, leopards, and Asiatic elephants. The safari takes you through dense teak forests and open swamps, providing a glimpse into the heart of the wild."
             },
             { 
-              img: gardenImg, 
+              img: brahmagiriTrekImg, 
               title: "Brahmagiri Trekking",
               desc: "A scenic trail through shola forests and grasslands. Reach the 1608m peak for breathtaking views of the Western Ghats.",
               longDesc: "The Brahmagiri trek is one of the most popular treks in Karnataka. The trail passes through the Brahmagiri Wildlife Sanctuary, crossing thick forests and vast grasslands. At the summit, you are rewarded with a panoramic view of the misty mountains and the valley below."
