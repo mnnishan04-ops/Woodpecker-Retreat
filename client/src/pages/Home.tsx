@@ -9,7 +9,7 @@ import { BookingModal } from "@/components/BookingModal";
 import { 
   Volume2, VolumeX, MapPin, Coffee, Droplets, Map, CheckCircle2, 
   Thermometer, Flame, Sunrise, Users, Tent, Info, Calendar, UserPlus, MessageSquare,
-  Star, Quote, Camera, Plus, Instagram, Mail, Phone, Compass, ArrowRight
+  Star, Quote, Camera, Plus, Instagram, Mail, Phone, Compass, ArrowRight, Facebook
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -1126,6 +1126,9 @@ export default function Home() {
               <a href="https://www.instagram.com/the_woodpecker_stay_" target="_blank" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-accent hover:bg-accent hover:text-white transition-all">
                 <Instagram className="w-5 h-5" />
               </a>
+              <a href="https://www.facebook.com/woodpeckerhomestay/" target="_blank" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-accent hover:bg-accent hover:text-white transition-all">
+                <Facebook className="w-5 h-5" />
+              </a>
               <a href="mailto:thewoodpeckerstay@gmail.com" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-accent hover:bg-accent hover:text-white transition-all">
                 <Mail className="w-5 h-5" />
               </a>
@@ -1165,6 +1168,10 @@ export default function Home() {
               <div className="flex items-center gap-3">
                 <Instagram className="w-5 h-5 text-accent shrink-0" />
                 <a href="https://www.instagram.com/the_woodpecker_stay_" target="_blank" className="hover:text-white transition-colors">@the_woodpecker_stay_</a>
+              </div>
+              <div className="flex items-center gap-3">
+                <Facebook className="w-5 h-5 text-accent shrink-0" />
+                <a href="https://www.facebook.com/woodpeckerhomestay/" target="_blank" className="hover:text-white transition-colors">Woodpecker Homestay</a>
               </div>
             </div>
           </div>
