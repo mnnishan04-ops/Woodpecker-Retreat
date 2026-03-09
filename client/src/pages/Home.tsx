@@ -41,6 +41,14 @@ import gardenImg from "@assets/IMG-20260303-WA0023_1772845898631.jpg";
 import gazeboImg1 from "@assets/IMG-20260303-WA0034_1772846413394.jpg";
 import gazeboImg2 from "@assets/IMG-20260303-WA0035_1772846432370.jpg";
 
+// New hero image
+import newHeroImg from "@assets/Screenshot_2026-03-09-09-06-42-62_680d03679600f7af0b4c700c6b27_1773027591337.jpg";
+
+// River/Stream assets
+import riverImg1 from "@assets/IMG-20260303-WA0033_1773027616318.jpg";
+import riverImg2 from "@assets/IMG-20260303-WA0023_1773027616362.jpg";
+import riverImg3 from "@assets/IMG-20260303-WA0021_1773027616385.jpg";
+
 // Experience assets
 import irpuFallsImg from "@assets/1543954058_44797851_2571112446248834_7097048030569824256_o_257_1772845898083.jpg";
 import nagarholeSafariImg from "@assets/karnataka-has-suspended-safaris-at-bandipur-and-nagarhole-tige_1772845898108.jpg";
@@ -268,8 +276,8 @@ export default function Home() {
           style={{ y: heroY, opacity: heroOpacity }}
         >
           <img 
-            src={heroImg} 
-            alt="Riverside Stream at Kutta" 
+            src={newHeroImg} 
+            alt="The Woodpecker Homestay Property" 
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/20 to-background/90" />
@@ -565,6 +573,69 @@ export default function Home() {
                 </div>
               </FadeIn>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* River Section */}
+      <section id="river" className="py-24 px-6 relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col lg:flex-row-reverse gap-16 items-center">
+            <div className="w-full lg:w-1/2 space-y-8">
+              <FadeIn>
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 text-accent text-sm font-medium mb-4">
+                  <Droplets className="w-4 h-4" />
+                  <span>Riverside Sanctuary</span>
+                </div>
+                <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-white mb-6 leading-tight">
+                  The Kutta River
+                </h2>
+                <p className="text-lg md:text-xl text-white/70 font-light leading-relaxed">
+                  Just steps away from the homestay, the gentle Kutta river flows through the landscape, creating a serene natural soundtrack to your stay. This peaceful waterside sanctuary is the perfect place to unwind and reconnect with nature.
+                </p>
+                <div className="grid sm:grid-cols-2 gap-6 pt-4">
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-accent shrink-0">
+                      <Droplets className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h4 className="text-white font-medium mb-1">Crystal Clear Waters</h4>
+                      <p className="text-white/40 text-sm">Natural, flowing waters perfect for wading.</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-accent shrink-0">
+                      <Sunrise className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h4 className="text-white font-medium mb-1">Peaceful Ambiance</h4>
+                      <p className="text-white/40 text-sm">Listen to the soothing river sounds.</p>
+                    </div>
+                  </div>
+                </div>
+              </FadeIn>
+            </div>
+            
+            <div className="w-full lg:w-1/2">
+              <FadeIn delay={0.2}>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-4">
+                    <div className="aspect-[4/5] rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl">
+                      <img src={riverImg1} alt="Kutta River" className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" />
+                    </div>
+                    <div className="aspect-square rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl">
+                      <img src={riverImg3} alt="River Bank" className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" />
+                    </div>
+                  </div>
+                  <div className="pt-12">
+                    <div className="aspect-[4/6] rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl">
+                      <img src={riverImg2} alt="River Landscape" className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" />
+                    </div>
+                  </div>
+                </div>
+              </FadeIn>
+            </div>
           </div>
         </div>
       </section>
