@@ -508,82 +508,49 @@ export default function Home() {
       </section>
 
       {/* Tariff & Inclusions */}
-      <section className="py-24 px-6 bg-[#0a1a14] relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-accent/5 rounded-full blur-[100px] -mr-48 -mt-48 pointer-events-none" />
-        <div className="max-w-5xl mx-auto relative z-10">
-          <FadeIn className="text-center mb-14">
-            <h2 className="font-display text-4xl md:text-5xl text-white mb-3">Tariff &amp; Inclusions</h2>
-            <div className="h-px w-16 bg-accent/40 mx-auto" />
-          </FadeIn>
+      <section className="py-20 px-6 max-w-4xl mx-auto">
+        <FadeIn>
+          <div className="bg-gradient-to-br from-accent/20 to-accent/5 border border-accent/20 rounded-3xl p-10 md:p-14 text-center shadow-2xl relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-accent to-transparent opacity-50" />
 
-          <div className="grid md:grid-cols-2 gap-6 mb-10">
-            {/* Pricing card */}
-            <FadeIn className="bg-card border border-white/8 rounded-3xl p-8 flex flex-col gap-6">
-              <div className="border-b border-white/8 pb-6">
-                <p className="text-muted-foreground text-xs uppercase tracking-widest mb-2">Starting from</p>
-                <div className="flex items-baseline gap-2">
-                  <span className="font-display text-5xl text-accent">₹2,500</span>
-                  <span className="text-white/50 text-lg">/ person</span>
-                </div>
-              </div>
+            <h2 className="font-display text-3xl md:text-4xl text-white mb-8">Tariff &amp; Inclusions</h2>
 
-              <div>
-                <div className="flex items-center gap-2 mb-4">
-                  <CheckCircle2 className="w-4 h-4 text-accent" />
-                  <h4 className="text-white font-medium uppercase tracking-widest text-xs">Included</h4>
-                </div>
-                <ul className="space-y-3">
-                  {[
-                    "Breakfast and Dinner",
-                    "24-hour hot water",
-                    "Access to natural stream",
-                    "Morning/evening coffee/tea & snacks",
-                  ].map((item, i) => (
-                    <li key={i} className="flex items-start gap-3 text-white/70 text-sm">
-                      <span className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 shrink-0" />
-                      {item}
-                    </li>
-                  ))}
+            <div className="text-5xl md:text-6xl font-display text-accent mb-6 flex justify-center items-end gap-2">
+              ₹2,500 <span className="text-xl text-muted-foreground font-sans mb-2">/ person</span>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-6 text-left max-w-2xl mx-auto mt-12">
+              <div className="space-y-4 bg-background/40 p-6 rounded-2xl">
+                <h4 className="text-white font-medium flex items-center gap-2">
+                  <CheckCircle2 className="w-5 h-5 text-accent" /> Included
+                </h4>
+                <ul className="space-y-2 text-sm text-muted-foreground">
+                  <li>• Breakfast and Dinner</li>
+                  <li>• 24-hour hot water</li>
+                  <li>• Access to natural stream</li>
+                  <li>• Morning/evening coffee/tea &amp; snacks</li>
                 </ul>
               </div>
 
-              <Button
-                onClick={() => setIsModalOpen(true)}
-                className="w-full bg-accent hover:bg-accent/80 text-white rounded-full py-6 text-base font-medium shadow-lg shadow-accent/10 transition-all mt-auto"
-              >
+              <div className="space-y-4 bg-background/40 p-6 rounded-2xl">
+                <h4 className="text-white font-medium flex items-center gap-2">
+                  <Info className="w-5 h-5 text-accent" /> Important Notes
+                </h4>
+                <ul className="space-y-2 text-sm text-muted-foreground">
+                  <li>• Kids above 7 fully charged</li>
+                  <li>• Lunch available at extra cost</li>
+                  <li>• Starters available on pre-order</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="mt-12">
+              <Button onClick={() => setIsModalOpen(true)} className="bg-accent hover:bg-accent/80 text-white px-10 py-6 text-lg rounded-full">
                 Check Availability
               </Button>
-            </FadeIn>
-
-            {/* Notes card */}
-            <FadeIn delay={0.15} className="bg-card border border-white/8 rounded-3xl p-8 flex flex-col gap-6">
-              <div>
-                <div className="flex items-center gap-2 mb-4">
-                  <Info className="w-4 h-4 text-accent" />
-                  <h4 className="text-white font-medium uppercase tracking-widest text-xs">Important Notes</h4>
-                </div>
-                <ul className="space-y-4">
-                  {[
-                    "Kids above 7 fully charged",
-                    "Lunch available at extra cost",
-                    "Starters available on pre-order",
-                  ].map((note, i) => (
-                    <li key={i} className="flex items-start gap-3 text-white/70 text-sm">
-                      <span className="w-1.5 h-1.5 rounded-full bg-white/30 mt-1.5 shrink-0" />
-                      {note}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-auto pt-6 border-t border-white/8">
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  All stays include complimentary access to the natural stream, bonfire area, and plantation walks. Prices may vary during peak season.
-                </p>
-              </div>
-            </FadeIn>
+            </div>
           </div>
-        </div>
+        </FadeIn>
       </section>
 
       {/* Virtual Tour Section */}
@@ -668,52 +635,60 @@ export default function Home() {
         <div className="absolute inset-0 opacity-5 bg-[url('https://www.transparenttextures.com/patterns/dark-wood.png')]" />
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="flex flex-col lg:flex-row gap-16 items-center">
-            <div className="w-full lg:w-1/2">
+            <div className="w-full lg:w-1/2 space-y-8">
               <FadeIn>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="aspect-[3/4] rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl shadow-black/40">
-                    <img src={gazeboImg1} alt="Estate Gazebo" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 text-accent text-sm font-medium mb-4">
+                  <Coffee className="w-4 h-4" />
+                  <span>Estate Sanctuary</span>
+                </div>
+                <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-white mb-6 leading-tight">
+                  The Estate Gazebo
+                </h2>
+                <p className="text-lg md:text-xl text-white/70 font-light leading-relaxed">
+                  A peaceful corner tucked away within our coffee plantation. Our traditional gazebo is designed as a quiet retreat for those moments when you want to truly disconnect.
+                </p>
+                <div className="grid sm:grid-cols-2 gap-6 pt-4">
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-accent shrink-0">
+                      <Quote className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h4 className="text-white font-medium mb-1">Read &amp; Reflect</h4>
+                      <p className="text-white/40 text-sm">Perfect lighting and silence for your favorite book.</p>
+                    </div>
                   </div>
-                  <div className="aspect-[3/4] rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl shadow-black/40 mt-8">
-                    <img src={gazeboImg2} alt="Gazebo Evening" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-accent shrink-0">
+                      <Sunrise className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h4 className="text-white font-medium mb-1">Morning Coffee</h4>
+                      <p className="text-white/40 text-sm">Enjoy your estate brew surrounded by birdsong.</p>
+                    </div>
                   </div>
                 </div>
               </FadeIn>
             </div>
 
-            <FadeIn delay={0.2} className="w-full lg:w-1/2 space-y-8">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 text-accent text-sm font-medium">
-                <Flame className="w-4 h-4" />
-                <span>Estate Gathering Space</span>
-              </div>
-              <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-white leading-tight">
-                The Estate Gazebo
-              </h2>
-              <p className="text-lg md:text-xl text-white/70 font-light leading-relaxed">
-                A beautifully crafted open-air gazebo nestled amidst the coffee estate. The perfect spot for evening gatherings, morning chai sessions, and stargazing under the clear Coorg sky.
-              </p>
-              <ul className="space-y-4">
-                {[
-                  { title: "Morning Chai Ritual", desc: "Start your day with fresh estate coffee in the open air." },
-                  { title: "Evening Gatherings", desc: "Bond with family and friends under the stars." },
-                  { title: "Forest Views", desc: "Panoramic views of the surrounding plantation." },
-                ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-4">
-                    <span className="w-2 h-2 rounded-full bg-accent mt-2 shrink-0" />
-                    <div>
-                      <h4 className="text-white font-medium">{item.title}</h4>
-                      <p className="text-white/50 text-sm">{item.desc}</p>
+            <div className="w-full lg:w-1/2">
+              <FadeIn delay={0.2}>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-4">
+                    <div className="aspect-[4/5] rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl">
+                      <img src={gazeboImg1} alt="Gazebo Interior" className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" />
                     </div>
-                  </li>
-                ))}
-              </ul>
-              <Button
-                onClick={() => setIsModalOpen(true)}
-                className="bg-accent hover:bg-accent/80 text-white rounded-full px-8 py-6 text-lg shadow-lg hover:shadow-accent/20 transition-all"
-              >
-                Book Your Gazebo Evening
-              </Button>
-            </FadeIn>
+                    <div className="aspect-square rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl">
+                      <img src={gardenImg} alt="Estate View" className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" />
+                    </div>
+                  </div>
+                  <div className="pt-12">
+                    <div className="aspect-[4/6] rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl">
+                      <img src={gazeboImg2} alt="Gazebo View" className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" />
+                    </div>
+                  </div>
+                </div>
+              </FadeIn>
+            </div>
           </div>
         </div>
       </section>
@@ -837,32 +812,58 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Amenities Section */}
-      <section className="py-24 px-6 bg-[#0a1a14]">
+      {/* Facilities Grid */}
+      <section className="py-24 px-6 bg-secondary/20">
         <div className="max-w-7xl mx-auto">
           <FadeIn className="text-center mb-16">
-            <h2 className="font-display text-4xl md:text-5xl text-white mb-4">Modern Amenities</h2>
-            <p className="text-muted-foreground">Everything you need for a comfortable retreat in the wild.</p>
+            <h2 className="font-display text-4xl text-white mb-4">Homestay Facilities</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">Designed to provide modern comfort while remaining deeply connected to nature.</p>
           </FadeIn>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
             {[
-              { icon: <Droplets />, label: "Hot Water", desc: "24-hour availability" },
-              { icon: <Users />, label: "Family Friendly", desc: "Safe for all ages" },
-              { icon: <Flame />, label: "Bonfire", desc: "Forest evenings" },
-              { icon: <Map />, label: "Forest View", desc: "Wake up to greenery" },
-              { icon: <Sunrise />, label: "Breakfast", desc: "Included in stay" },
-              { icon: <Coffee />, label: "Coffee/Tea", desc: "Fresh estate brew" },
-              { icon: <Info />, label: "Peaceful", desc: "Zero noise pollution" },
-              { icon: <MapPin />, label: "Parking", desc: "Free on-site space" }
-            ].map((item, i) => (
-              <FadeIn key={i} delay={i * 0.05} className="glass-panel p-8 rounded-3xl text-center group hover:bg-accent/10 transition-colors">
-                <div className="text-accent mb-4 flex justify-center group-hover:scale-110 transition-transform">{item.icon}</div>
-                <h4 className="text-white font-medium mb-1">{item.label}</h4>
-                <p className="text-white/40 text-xs uppercase tracking-widest">{item.desc}</p>
+              { icon: <Thermometer />, label: "24-hr Hot Water" },
+              { icon: <Droplets />, label: "Natural Stream" },
+              { icon: <Flame />, label: "Riverside Campfire" },
+              { icon: <Tent />, label: "Plantation Surroundings" },
+              { icon: <Sunrise />, label: "Coffee, Tea & Snacks" }
+            ].map((facility, i) => (
+              <FadeIn key={i} delay={i * 0.1}>
+                <div className="bg-background/50 border border-white/5 rounded-2xl p-6 flex flex-col items-center justify-center text-center gap-4 hover:bg-white/5 transition-all aspect-square group cursor-default">
+                  <div className="text-accent group-hover:scale-110 transition-transform duration-300">
+                    {facility.icon}
+                  </div>
+                  <span className="text-white text-sm font-medium">{facility.label}</span>
+                </div>
               </FadeIn>
             ))}
           </div>
         </div>
+      </section>
+
+      {/* Campfire Section */}
+      <section className="relative py-32 overflow-hidden flex items-center justify-center">
+        <div className="absolute inset-0 z-0">
+          <img src={campfireImg} alt="Campfire Evenings" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-black/70" />
+        </div>
+
+        <FadeIn className="relative z-10 text-center max-w-3xl px-6">
+          <div className="w-20 h-20 mx-auto rounded-full flex items-center justify-center ember-glow-box mb-8">
+            <Flame className="w-10 h-10 text-[#e25822]" />
+          </div>
+          <h2 className="font-display text-4xl md:text-6xl text-white mb-6 ember-text-glow">Riverside Campfire Evenings</h2>
+          <p className="text-xl text-white/80 font-light leading-relaxed">
+            As the sun dips behind the canopy, gather around the warmth of the fire.
+            Share stories, roast snacks, and let the forest sounds fill the night.
+          </p>
+          <Button
+            onClick={() => setIsModalOpen(true)}
+            className="mt-10 bg-[#e25822] hover:bg-[#e25822]/80 text-white px-10 py-6 text-lg rounded-full shadow-xl"
+          >
+            Book a Campfire Evening
+          </Button>
+        </FadeIn>
       </section>
 
       {/* Guest Reviews Section */}
