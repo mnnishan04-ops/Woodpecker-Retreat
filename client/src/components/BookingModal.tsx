@@ -83,8 +83,8 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
           "📍 Manchalli Village, South Kodagu (Kutta – 571250)",
         ].filter(l => l !== null);
 
-        const encoded = lines.join("\n").replace(/\n/g, "%0A").replace(/ /g, "%20").replace(/\*/g, "*");
-        window.open(`https://wa.me/918618212993?text=${encoded}`, '_blank');
+        const text = lines.join("\n");
+        window.open(`https://wa.me/918618212993?text=${encodeURIComponent(text)}`, '_blank');
       },
     });
   }
