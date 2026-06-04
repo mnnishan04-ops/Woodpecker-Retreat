@@ -1232,6 +1232,10 @@ export default function Home() {
           <div className="space-y-6">
             <h4 className="text-white font-display text-xl">Contact</h4>
             <div className="flex flex-col gap-4 text-sm text-muted-foreground">
+              <a href="tel:+919902230943" className="flex items-center gap-3 hover:text-accent transition-colors">
+                <Phone className="w-4 h-4 text-accent shrink-0" />
+                +91 99022 30943
+              </a>
               <a href="https://wa.me/918618212993" className="flex items-center gap-3 hover:text-accent transition-colors">
                 <Phone className="w-4 h-4 text-accent shrink-0" />
                 +91 86182 12993
