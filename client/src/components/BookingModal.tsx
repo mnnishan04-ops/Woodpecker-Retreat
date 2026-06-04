@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Phone, Mail, Instagram, User, Calendar, Users, MessageSquare } from "lucide-react";
 import { useForm } from "react-hook-form";
@@ -38,6 +39,12 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
     },
   });
 
+  useEffect(() => {
+    if (!isOpen) {
+      form.reset();
+    }
+  }, [isOpen]);
+
   function onSubmit(values: InsertInquiry) {
     createInquiry.mutate(values, {
       onSuccess: () => {
@@ -47,13 +54,37 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
         });
         form.reset();
         onClose();
-        
-        const message = `New Booking Request from ${values.name}%0A` +
-          `Phone: ${values.phone}%0A` +
-          `Dates: ${values.checkIn} to ${values.checkOut}%0A` +
-          `Guests: ${values.guests}%0A` +
-          `Message: ${values.message}`;
-        window.open(`https://wa.me/918618212993?text=${message}`, '_blank');
+
+        const nights = values.checkIn && values.checkOut
+          ? Math.max(1, Math.round((new Date(values.checkOut).getTime() - new Date(values.checkIn).getTime()) / 86400000))
+          : null;
+
+        const formatDate = (d: string) => {
+          if (!d) return "—";
+          return new Date(d).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "long", year: "numeric" });
+        };
+
+        const lines = [
+          "🌿 *New Booking Request — The Woodpecker Homestay* 🌿",
+          "━━━━━━━━━━━━━━━━━━━━━━",
+          "",
+          `👤 *Guest Name:* ${values.name}`,
+          `📱 *Phone:* ${values.phone}`,
+          "",
+          `📅 *Check-in:*  ${formatDate(values.checkIn)}`,
+          `📅 *Check-out:* ${formatDate(values.checkOut)}`,
+          nights ? `🌙 *Duration:* ${nights} night${nights > 1 ? "s" : ""}` : "",
+          `👥 *Guests:* ${values.guests} person${values.guests > 1 ? "s" : ""}`,
+          "",
+          `💬 *Special Requests:*`,
+          values.message ? values.message : "None",
+          "",
+          "━━━━━━━━━━━━━━━━━━━━━━",
+          "📍 Manchalli Village, South Kodagu (Kutta – 571250)",
+        ].filter(l => l !== null);
+
+        const encoded = lines.join("\n").replace(/\n/g, "%0A").replace(/ /g, "%20").replace(/\*/g, "*");
+        window.open(`https://wa.me/918618212993?text=${encoded}`, '_blank');
       },
     });
   }
@@ -62,7 +93,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-xl bg-[#0a1a14]/95 backdrop-blur-2xl border-white/10 text-white shadow-2xl p-0 overflow-hidden sm:rounded-[2rem]">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/5 pointer-events-none" />
-        
+
         <div className="relative z-10 p-6 md:p-10 max-h-[90vh] overflow-y-auto no-scrollbar">
           <DialogHeader className="mb-8 text-center">
             <DialogTitle className="font-display text-3xl md:text-4xl text-white font-medium mb-2">
@@ -149,10 +180,10 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
                       <Users className="w-3.5 h-3.5 text-accent" /> Total Guests
                     </FormLabel>
                     <FormControl>
-                      <Input 
-                        type="number" 
-                        className="bg-white/5 border-white/10 focus:border-accent/50 rounded-xl h-12 text-white px-4" 
-                        {...field} 
+                      <Input
+                        type="number"
+                        className="bg-white/5 border-white/10 focus:border-accent/50 rounded-xl h-12 text-white px-4"
+                        {...field}
                         onChange={e => field.onChange(parseInt(e.target.value))}
                       />
                     </FormControl>
@@ -170,10 +201,10 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
                       <MessageSquare className="w-3.5 h-3.5 text-accent" /> Special Requests
                     </FormLabel>
                     <FormControl>
-                      <Textarea 
-                        placeholder="Any dietary preferences or questions?" 
-                        className="bg-white/5 border-white/10 focus:border-accent/50 rounded-xl min-h-[100px] text-white p-4 resize-none text-sm" 
-                        {...field} 
+                      <Textarea
+                        placeholder="Any dietary preferences or questions?"
+                        className="bg-white/5 border-white/10 focus:border-accent/50 rounded-xl min-h-[100px] text-white p-4 resize-none text-sm"
+                        {...field}
                       />
                     </FormControl>
                     <FormMessage />
@@ -181,8 +212,8 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
                 )}
               />
 
-              <Button 
-                type="submit" 
+              <Button
+                type="submit"
                 className="w-full bg-accent hover:bg-accent/90 text-white h-14 rounded-xl text-lg font-medium shadow-xl shadow-accent/10 transition-all mt-4"
                 disabled={createInquiry.isPending}
               >
