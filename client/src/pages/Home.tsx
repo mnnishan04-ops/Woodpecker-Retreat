@@ -272,12 +272,6 @@ export default function Home() {
               <a href="#reviews" className="hover:text-accent transition-colors">Reviews</a>
               <a href="#location" className="hover:text-accent transition-colors">Location</a>
             </div>
-            <button
-              onClick={toggleSound}
-              className="hidden md:flex items-center gap-2 text-sm text-white/80 hover:text-white transition-colors"
-            >
-              {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
-            </button>
             <Button
               onClick={() => setIsModalOpen(true)}
               className="bg-accent hover:bg-accent/80 text-white rounded-full px-6 py-5 shadow-lg hover:shadow-accent/20 transition-all"
