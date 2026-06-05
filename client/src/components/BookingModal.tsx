@@ -94,6 +94,14 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
       <DialogContent className="max-w-xl bg-[#0a1a14]/95 backdrop-blur-2xl border-white/10 text-white shadow-2xl p-0 overflow-hidden sm:rounded-[2rem]">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/5 pointer-events-none" />
 
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 z-20 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white/70 hover:text-white transition-all"
+          aria-label="Close"
+        >
+          ✕
+        </button>
+
         <div className="relative z-10 p-6 md:p-10 max-h-[90vh] overflow-y-auto no-scrollbar">
           <DialogHeader className="mb-8 text-center">
             <DialogTitle className="font-display text-3xl md:text-4xl text-white font-medium mb-2">
@@ -225,7 +233,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
           <div className="mt-8 pt-8 border-t border-white/5 flex flex-col items-center gap-4">
             <p className="text-white/40 text-xs uppercase tracking-widest font-medium">Or Contact Directly</p>
             <div className="flex gap-4">
-              <a href="https://wa.me/918618212993" target="_blank" className="p-3 rounded-full bg-white/5 border border-white/10 text-accent hover:bg-accent hover:text-white transition-all">
+              <a href="tel:+919902230943" className="p-3 rounded-full bg-white/5 border border-white/10 text-accent hover:bg-accent hover:text-white transition-all">
                 <Phone className="w-5 h-5" />
               </a>
               <a href="mailto:thewoodpeckerstay@gmail.com" className="p-3 rounded-full bg-white/5 border border-white/10 text-accent hover:bg-accent hover:text-white transition-all">
