@@ -91,16 +91,8 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-xl bg-[#0a1a14]/95 backdrop-blur-2xl border-white/10 text-white shadow-2xl p-0 overflow-hidden sm:rounded-[2rem]">
+      <DialogContent className="max-w-xl bg-[#0a1a14]/95 backdrop-blur-2xl border-white/10 text-white shadow-2xl p-0 overflow-hidden sm:rounded-[2rem] [&>button]:z-20 [&>button]:text-white/70 [&>button]:hover:text-white [&>button]:top-4 [&>button]:right-4">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/5 pointer-events-none" />
-
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 z-20 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white/70 hover:text-white transition-all"
-          aria-label="Close"
-        >
-          ✕
-        </button>
 
         <div className="relative z-10 p-6 md:p-10 max-h-[90vh] overflow-y-auto no-scrollbar">
           <DialogHeader className="mb-8 text-center">
