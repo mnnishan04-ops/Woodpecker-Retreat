@@ -672,20 +672,8 @@ export default function Home() {
 
             <div className="w-full lg:w-1/2">
               <FadeIn delay={0.2}>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-4">
-                    <div className="aspect-[4/5] rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl">
-                      <img src={gazeboImg1} alt="Gazebo Interior" className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" />
-                    </div>
-                    <div className="aspect-square rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl">
-                      <img src={gardenImg} alt="Estate View" className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" />
-                    </div>
-                  </div>
-                  <div className="pt-12">
-                    <div className="aspect-[4/6] rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl">
-                      <img src={gazeboImg2} alt="Gazebo View" className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" />
-                    </div>
-                  </div>
+                <div className="aspect-[4/5] rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl">
+                  <img src={gazeboImg1} alt="Gazebo Interior" className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" />
                 </div>
               </FadeIn>
             </div>
