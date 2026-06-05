@@ -834,30 +834,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Campfire Section */}
-      <section className="relative py-32 overflow-hidden flex items-center justify-center">
-        <div className="absolute inset-0 z-0">
-          <img src={campfireImg} alt="Campfire Evenings" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-black/70" />
-        </div>
-
-        <FadeIn className="relative z-10 text-center max-w-3xl px-6">
-          <div className="w-20 h-20 mx-auto rounded-full flex items-center justify-center ember-glow-box mb-8">
-            <Flame className="w-10 h-10 text-[#e25822]" />
-          </div>
-          <h2 className="font-display text-4xl md:text-6xl text-white mb-6 ember-text-glow">Riverside Campfire Evenings</h2>
-          <p className="text-xl text-white/80 font-light leading-relaxed">
-            As the sun dips behind the canopy, gather around the warmth of the fire.
-            Share stories, roast snacks, and let the forest sounds fill the night.
-          </p>
-          <Button
-            onClick={() => setIsModalOpen(true)}
-            className="mt-10 bg-[#e25822] hover:bg-[#e25822]/80 text-white px-10 py-6 text-lg rounded-full shadow-xl"
-          >
-            Book a Campfire Evening
-          </Button>
-        </FadeIn>
-      </section>
 
       {/* Guest Reviews Section */}
       <section id="reviews" className="py-24 px-6 bg-secondary/10">
